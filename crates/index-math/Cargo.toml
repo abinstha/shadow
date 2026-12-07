@@ -1,0 +1,12 @@
+[package]
+name = "index-math"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[features]
+default = ["std"]
+# `std` only adds `impl std::error::Error for MathError`. The math itself is no_std.
+std = []
+
+[dependencies]

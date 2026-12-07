@@ -1,0 +1,99 @@
+index turnover fee = 0
+DATA SOLUSDT: largest 1-minute move 2.25%, count above 3%: 0
+DATA SOLUSDT: days=90 realized daily vol p10/p50/p90/max = 1.96%/3.13%/4.24%/5.75%  |daily return| p50/p90 = 1.23%/5.02%
+DATA BTCUSDT: largest 1-minute move 1.50%, count above 3%: 0
+DATA BTCUSDT: days=90 realized daily vol p10/p50/p90/max = 0.94%/1.96%/3.01%/4.77%  |daily return| p50/p90 = 0.88%/3.45%
+DATA ETHUSDT: largest 1-minute move 2.24%, count above 3%: 0
+DATA ETHUSDT: days=90 realized daily vol p10/p50/p90/max = 1.34%/2.56%/3.93%/5.43%  |daily return| p50/p90 = 0.97%/4.57%
+
+edge = E[SHORT payout] - 0.5, shown in % of the 0.5 stake. +- is one standard error.
+
+=== A current k2.5 w2 clamp@end (cap at index +20%) ===
+  MC vol    3%: attack edge  -0.03% +-0.06 of stake | DP bound  +0.01% | always-2x (no shaping)  +0.05% +-0.07 | mean r +0.009% | freeze hit 0.0%
+  MC vol    5%: attack edge  +0.76% +-0.10 of stake | DP bound  +0.74% | always-2x (no shaping)  +0.56% +-0.11 | mean r -0.005% | freeze hit 0.0%
+  MC vol    8%: attack edge  +5.15% +-0.15 of stake | DP bound  +5.54% | always-2x (no shaping)  +2.76% +-0.14 | mean r +0.008% | freeze hit 0.0%
+  MC vol   12%: attack edge +15.64% +-0.18 of stake | DP bound +16.65% | always-2x (no shaping)  +6.60% +-0.17 | mean r +0.007% | freeze hit 0.0%
+  MC vol    8% + one 6% jump/day: attack edge +10.22% +-0.16 of stake | DP bound +10.40% | always-2x (no shaping)  +4.72% +-0.16 | mean r +0.007% | freeze hit 0.0%
+  REAL 1m data (267 asset-days, both signs): attack edge all days +0.13% +-0.46 | top-20% vol days (picked by yesterday's vol) +0.65% +-0.71 | always-2x +0.19% +-1.12
+  SENSITIVITY (trader holds 1x SOL all day): LONG price moves median 0.035 / p90 0.126 per 1.00 pair = 6.9% / 25.2% of stake; at 2x: about double
+
+=== B small k1.0 w2 (cap at index +50%) ===
+  MC vol    3%: attack edge  +0.00% +-0.00 of stake | DP bound  +0.00% | always-2x (no shaping)  +0.01% +-0.03 | mean r +0.000% | freeze hit 0.0%
+  MC vol    5%: attack edge  +0.04% +-0.03 of stake | DP bound  +0.00% | always-2x (no shaping)  +0.02% +-0.04 | mean r -0.021% | freeze hit 0.0%
+  MC vol    8%: attack edge  +0.07% +-0.07 of stake | DP bound  +0.07% | always-2x (no shaping)  +0.08% +-0.07 | mean r +0.002% | freeze hit 0.0%
+  MC vol   12%: attack edge  +1.07% +-0.10 of stake | DP bound  +1.09% | always-2x (no shaping)  +1.10% +-0.10 | mean r -0.014% | freeze hit 0.0%
+  MC vol    8% + one 6% jump/day: attack edge  +0.40% +-0.09 of stake | DP bound  +0.40% | always-2x (no shaping)  +0.55% +-0.09 | mean r +0.008% | freeze hit 0.0%
+  REAL 1m data (267 asset-days, both signs): attack edge all days +0.20% +-0.05 | top-20% vol days (picked by yesterday's vol) +0.97% +-0.23 | always-2x +0.05% +-0.45
+  SENSITIVITY (trader holds 1x SOL all day): LONG price moves median 0.014 / p90 0.050 per 1.00 pair = 2.8% / 10.1% of stake; at 2x: about double
+
+=== C small k0.5 w2 (cap at index +100%) ===
+  MC vol    3%: attack edge  +0.00% +-0.00 of stake | DP bound  +0.00% | always-2x (no shaping)  +0.01% +-0.01 | mean r +0.000% | freeze hit 0.0%
+  MC vol    5%: attack edge  +0.00% +-0.00 of stake | DP bound  +0.00% | always-2x (no shaping)  +0.01% +-0.02 | mean r +0.000% | freeze hit 0.0%
+  MC vol    8%: attack edge  -0.00% +-0.03 of stake | DP bound  +0.00% | always-2x (no shaping)  +0.00% +-0.04 | mean r +0.000% | freeze hit 0.0%
+  MC vol   12%: attack edge  +0.03% +-0.05 of stake | DP bound  +0.02% | always-2x (no shaping)  +0.06% +-0.05 | mean r -0.006% | freeze hit 0.0%
+  MC vol    8% + one 6% jump/day: attack edge  +0.01% +-0.04 of stake | DP bound  +0.00% | always-2x (no shaping)  +0.08% +-0.05 | mean r -0.006% | freeze hit 0.0%
+  REAL 1m data (267 asset-days, both signs): attack edge all days +0.01% +-0.01 | top-20% vol days (picked by yesterday's vol) +0.04% +-0.04 | always-2x +0.03% +-0.23
+  SENSITIVITY (trader holds 1x SOL all day): LONG price moves median 0.007 / p90 0.025 per 1.00 pair = 1.4% / 5.0% of stake; at 2x: about double
+
+=== D log payout k2.5 w2 (cap at index +20%) ===
+  MC vol    3%: attack edge  +0.87% +-0.07 of stake | DP bound  +0.91% | always-2x (no shaping)  +0.92% +-0.07 | mean r +0.003% | freeze hit 0.0%
+  MC vol    5%: attack edge  +2.88% +-0.11 of stake | DP bound  +2.84% | always-2x (no shaping)  +2.38% +-0.11 | mean r -0.021% | freeze hit 0.0%
+  MC vol    8%: attack edge  +8.66% +-0.15 of stake | DP bound  +9.18% | always-2x (no shaping)  +4.90% +-0.14 | mean r +0.005% | freeze hit 0.0%
+  MC vol   12%: attack edge +20.32% +-0.18 of stake | DP bound +21.52% | always-2x (no shaping)  +8.44% +-0.17 | mean r +0.008% | freeze hit 0.0%
+  MC vol    8% + one 6% jump/day: attack edge +13.95% +-0.16 of stake | DP bound +14.15% | always-2x (no shaping)  +6.73% +-0.16 | mean r +0.004% | freeze hit 0.0%
+  REAL 1m data (267 asset-days, both signs): attack edge all days +0.99% +-0.16 | top-20% vol days (picked by yesterday's vol) +1.35% +-0.15 | always-2x +0.80% +-1.13
+  SENSITIVITY (trader holds 1x SOL all day): LONG price moves median 0.034 / p90 0.129 per 1.00 pair = 6.9% / 25.8% of stake; at 2x: about double
+
+=== E k2.5 lev cap w1 (cap at index +20%) ===
+  MC vol    3%: attack edge  -0.00% +-0.01 of stake | DP bound  +0.00% | always-2x (no shaping)  +0.01% +-0.03 | mean r +0.000% | freeze hit 0.0%
+  MC vol    5%: attack edge  +0.04% +-0.05 of stake | DP bound  +0.00% | always-2x (no shaping)  +0.03% +-0.06 | mean r -0.007% | freeze hit 0.0%
+  MC vol    8%: attack edge  +0.15% +-0.08 of stake | DP bound  +0.17% | always-2x (no shaping)  +0.14% +-0.09 | mean r +0.003% | freeze hit 0.0%
+  MC vol   12%: attack edge  +1.72% +-0.12 of stake | DP bound  +1.84% | always-2x (no shaping)  +1.21% +-0.12 | mean r -0.003% | freeze hit 0.0%
+  MC vol    8% + one 6% jump/day: attack edge  +0.76% +-0.11 of stake | DP bound  +0.77% | always-2x (no shaping)  +0.72% +-0.11 | mean r +0.003% | freeze hit 0.0%
+  REAL 1m data (267 asset-days, both signs): attack edge all days +0.20% +-0.09 | top-20% vol days (picked by yesterday's vol) +0.59% +-0.42 | always-2x +0.03% +-0.57
+  SENSITIVITY (trader holds 1x SOL all day): LONG price moves median 0.035 / p90 0.126 per 1.00 pair = 6.9% / 25.2% of stake; at 2x: about double
+
+=== F freeze k2.5 w2 (cap at index +20%) ===
+  MC vol    3%: attack edge  +0.01% +-0.06 of stake | DP bound  +0.00% | always-2x (no shaping)  -0.01% +-0.07 | mean r -0.001% | freeze hit 0.2%
+  MC vol    5%: attack edge  +0.20% +-0.10 of stake | DP bound  +0.14% | always-2x (no shaping)  +0.14% +-0.11 | mean r -0.020% | freeze hit 5.7%
+  MC vol    8%: attack edge  +0.53% +-0.16 of stake | DP bound  +0.86% | always-2x (no shaping)  +0.29% +-0.16 | mean r -0.008% | freeze hit 23.3%
+  MC vol   12%: attack edge  +0.99% +-0.20 of stake | DP bound  +2.26% | always-2x (no shaping)  +0.71% +-0.20 | mean r +0.023% | freeze hit 42.2%
+  MC vol    8% + one 6% jump/day: attack edge  +2.46% +-0.17 of stake | DP bound  +2.41% | always-2x (no shaping)  +0.37% +-0.18 | mean r -0.084% | freeze hit 29.6%
+  REAL 1m data (267 asset-days, both signs): attack edge all days -0.09% +-0.49 | top-20% vol days (picked by yesterday's vol) +0.50% +-0.75 | always-2x -0.08% +-1.16
+  SENSITIVITY (trader holds 1x SOL all day): LONG price moves median 0.035 / p90 0.126 per 1.00 pair = 6.9% / 25.2% of stake; at 2x: about double
+
+=== G freeze+taper j2% k2.5 (cap at index +20%) ===
+  MC vol    3%: attack edge  +0.00% +-0.00 of stake | DP bound  +0.00% | always-2x (no shaping)  -0.08% +-0.07 | mean r +0.000% | freeze hit 0.0%
+  MC vol    5%: attack edge  +0.00% +-0.00 of stake | DP bound  +0.00% | always-2x (no shaping)  +0.06% +-0.11 | mean r +0.000% | freeze hit 0.0%
+  MC vol    8%: attack edge  +0.00% +-0.00 of stake | DP bound  +0.00% | always-2x (no shaping)  +0.20% +-0.16 | mean r +0.000% | freeze hit 0.0%
+  MC vol   12%: attack edge  +0.42% +-0.19 of stake | DP bound  +0.44% | always-2x (no shaping)  +0.24% +-0.20 | mean r -0.066% | freeze hit 9.4%
+  MC vol    8% + one 6% jump/day: attack edge  +1.78% +-0.17 of stake | DP bound  +1.37% | always-2x (no shaping)  +0.49% +-0.18 | mean r -0.054% | freeze hit 10.4%
+  REAL 1m data (267 asset-days, both signs): attack edge all days +0.00% +-0.00 | top-20% vol days (picked by yesterday's vol) +0.00% +-0.00 | always-2x +0.06% +-1.15
+  SENSITIVITY (trader holds 1x SOL all day): LONG price moves median 0.035 / p90 0.126 per 1.00 pair = 6.9% / 25.2% of stake; at 2x: about double
+
+=== H freeze+taper j5% k2.5 (cap at index +20%) ===
+  MC vol    3%: attack edge  +0.00% +-0.00 of stake | DP bound  +0.00% | always-2x (no shaping)  -0.08% +-0.07 | mean r +0.000% | freeze hit 0.0%
+  MC vol    5%: attack edge  +0.00% +-0.00 of stake | DP bound  +0.00% | always-2x (no shaping)  +0.17% +-0.11 | mean r +0.000% | freeze hit 0.0%
+  MC vol    8%: attack edge  +0.00% +-0.00 of stake | DP bound  +0.00% | always-2x (no shaping)  -0.03% +-0.15 | mean r +0.000% | freeze hit 0.0%
+  MC vol   12%: attack edge  +0.00% +-0.00 of stake | DP bound  +0.00% | always-2x (no shaping)  +0.27% +-0.19 | mean r +0.000% | freeze hit 0.0%
+  MC vol    8% + one 6% jump/day: attack edge  +0.34% +-0.17 of stake | DP bound  +0.59% | always-2x (no shaping)  +1.33% +-0.17 | mean r +0.055% | freeze hit 10.0%
+  REAL 1m data (267 asset-days, both signs): attack edge all days +0.00% +-0.00 | top-20% vol days (picked by yesterday's vol) +0.00% +-0.00 | always-2x +0.06% +-1.14
+  SENSITIVITY (trader holds 1x SOL all day): LONG price moves median 0.035 / p90 0.126 per 1.00 pair = 6.9% / 25.2% of stake; at 2x: about double
+
+=== I taper j5% + bucket clip 5% k2.5 (cap at index +20%) ===
+  MC vol    3%: attack edge  +0.00% +-0.00 of stake | DP bound  +0.00% | always-2x (no shaping)  +0.06% +-0.07 | mean r +0.000% | freeze hit 0.0%
+  MC vol    5%: attack edge  +0.00% +-0.00 of stake | DP bound  +0.00% | always-2x (no shaping)  +0.06% +-0.11 | mean r +0.000% | freeze hit 0.0%
+  MC vol    8%: attack edge  +0.00% +-0.00 of stake | DP bound  +0.00% | always-2x (no shaping)  -0.10% +-0.15 | mean r +0.000% | freeze hit 0.0%
+  MC vol   12%: attack edge  +0.00% +-0.00 of stake | DP bound  +0.00% | always-2x (no shaping)  +0.26% +-0.19 | mean r +0.000% | freeze hit 0.0%
+  MC vol    8% + one 6% jump/day: attack edge  +0.00% +-0.00 of stake | DP bound  +0.00% | always-2x (no shaping)  +0.14% +-0.17 | mean r +0.000% | freeze hit 0.0%
+  REAL 1m data (267 asset-days, both signs): attack edge all days +0.00% +-0.00 | top-20% vol days (picked by yesterday's vol) +0.00% +-0.00 | always-2x +0.05% +-1.13
+  SENSITIVITY (trader holds 1x SOL all day): LONG price moves median 0.035 / p90 0.126 per 1.00 pair = 6.9% / 25.2% of stake; at 2x: about double
+
+=== J taper j3% + bucket clip 3% k2.5 (cap at index +20%) ===
+  MC vol    3%: attack edge  +0.00% +-0.00 of stake | DP bound  +0.00% | always-2x (no shaping)  +0.02% +-0.07 | mean r +0.000% | freeze hit 0.0%
+  MC vol    5%: attack edge  +0.00% +-0.00 of stake | DP bound  +0.00% | always-2x (no shaping)  +0.16% +-0.11 | mean r +0.000% | freeze hit 0.0%
+  MC vol    8%: attack edge  +0.00% +-0.00 of stake | DP bound  +0.00% | always-2x (no shaping)  -0.32% +-0.16 | mean r +0.000% | freeze hit 0.0%
+  MC vol   12%: attack edge  +0.00% +-0.00 of stake | DP bound  +0.00% | always-2x (no shaping)  +0.37% +-0.20 | mean r +0.000% | freeze hit 0.0%
+  MC vol    8% + one 6% jump/day: attack edge  +0.00% +-0.00 of stake | DP bound  +0.00% | always-2x (no shaping)  +0.03% +-0.16 | mean r +0.000% | freeze hit 0.0%
+  REAL 1m data (267 asset-days, both signs): attack edge all days +0.00% +-0.00 | top-20% vol days (picked by yesterday's vol) +0.00% +-0.00 | always-2x +0.02% +-1.15
+  SENSITIVITY (trader holds 1x SOL all day): LONG price moves median 0.035 / p90 0.126 per 1.00 pair = 6.9% / 25.2% of stake; at 2x: about double

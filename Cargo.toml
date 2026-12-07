@@ -1,0 +1,20 @@
+[workspace]
+resolver = "2"
+members = [
+  "programs/shadow",
+  "crates/index-math",
+  "crates/phoenix-reader",
+  "crates/price-feed",
+  "crates/keeper",
+  "crates/api",
+  "crates/shadow-client",
+  "crates/house-bot",
+]
+
+[workspace.package]
+edition = "2021"
+version = "0.1.0"
+license = "MIT"
+
+[profile.release]
+overflow-checks = true

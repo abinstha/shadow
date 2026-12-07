@@ -1,0 +1,59 @@
+index turnover fee = 0
+
+edge = E[SHORT payout] - 0.5, shown in % of the 0.5 stake. +- is one standard error.
+
+=== A current k2.5 w2 clamp@end (cap at index +20%) ===
+  MC vol    3%: attack edge  -0.03% +-0.06 of stake | DP bound  +0.01% | always-2x (no shaping)  +0.05% +-0.07 | mean r +0.009% | freeze hit 0.0%
+  MC vol    5%: attack edge  +0.76% +-0.10 of stake | DP bound  +0.74% | always-2x (no shaping)  +0.56% +-0.11 | mean r -0.005% | freeze hit 0.0%
+  MC vol    8%: attack edge  +5.15% +-0.15 of stake | DP bound  +5.54% | always-2x (no shaping)  +2.76% +-0.14 | mean r +0.008% | freeze hit 0.0%
+  MC vol   12%: attack edge +15.64% +-0.18 of stake | DP bound +16.65% | always-2x (no shaping)  +6.60% +-0.17 | mean r +0.007% | freeze hit 0.0%
+  MC vol    8% + one 6% jump/day: attack edge +10.22% +-0.16 of stake | DP bound +10.40% | always-2x (no shaping)  +4.72% +-0.16 | mean r +0.007% | freeze hit 0.0%
+
+=== B small k1.0 w2 (cap at index +50%) ===
+  MC vol    3%: attack edge  +0.00% +-0.00 of stake | DP bound  +0.00% | always-2x (no shaping)  +0.01% +-0.03 | mean r +0.000% | freeze hit 0.0%
+  MC vol    5%: attack edge  +0.04% +-0.03 of stake | DP bound  +0.00% | always-2x (no shaping)  +0.02% +-0.04 | mean r -0.021% | freeze hit 0.0%
+  MC vol    8%: attack edge  +0.07% +-0.07 of stake | DP bound  +0.07% | always-2x (no shaping)  +0.08% +-0.07 | mean r +0.002% | freeze hit 0.0%
+  MC vol   12%: attack edge  +1.07% +-0.10 of stake | DP bound  +1.09% | always-2x (no shaping)  +1.10% +-0.10 | mean r -0.014% | freeze hit 0.0%
+  MC vol    8% + one 6% jump/day: attack edge  +0.40% +-0.09 of stake | DP bound  +0.40% | always-2x (no shaping)  +0.55% +-0.09 | mean r +0.008% | freeze hit 0.0%
+
+=== C small k0.5 w2 (cap at index +100%) ===
+  MC vol    3%: attack edge  +0.00% +-0.00 of stake | DP bound  +0.00% | always-2x (no shaping)  +0.01% +-0.01 | mean r +0.000% | freeze hit 0.0%
+  MC vol    5%: attack edge  +0.00% +-0.00 of stake | DP bound  +0.00% | always-2x (no shaping)  +0.01% +-0.02 | mean r +0.000% | freeze hit 0.0%
+  MC vol    8%: attack edge  -0.00% +-0.03 of stake | DP bound  +0.00% | always-2x (no shaping)  +0.00% +-0.04 | mean r +0.000% | freeze hit 0.0%
+  MC vol   12%: attack edge  +0.03% +-0.05 of stake | DP bound  +0.02% | always-2x (no shaping)  +0.06% +-0.05 | mean r -0.006% | freeze hit 0.0%
+  MC vol    8% + one 6% jump/day: attack edge  +0.01% +-0.04 of stake | DP bound  +0.00% | always-2x (no shaping)  +0.08% +-0.05 | mean r -0.006% | freeze hit 0.0%
+
+=== D log payout k2.5 w2 (cap at index +20%) ===
+  MC vol    3%: attack edge  +0.87% +-0.07 of stake | DP bound  +0.91% | always-2x (no shaping)  +0.92% +-0.07 | mean r +0.003% | freeze hit 0.0%
+  MC vol    5%: attack edge  +2.88% +-0.11 of stake | DP bound  +2.84% | always-2x (no shaping)  +2.38% +-0.11 | mean r -0.021% | freeze hit 0.0%
+  MC vol    8%: attack edge  +8.66% +-0.15 of stake | DP bound  +9.18% | always-2x (no shaping)  +4.90% +-0.14 | mean r +0.005% | freeze hit 0.0%
+  MC vol   12%: attack edge +20.32% +-0.18 of stake | DP bound +21.52% | always-2x (no shaping)  +8.44% +-0.17 | mean r +0.008% | freeze hit 0.0%
+  MC vol    8% + one 6% jump/day: attack edge +13.95% +-0.16 of stake | DP bound +14.15% | always-2x (no shaping)  +6.73% +-0.16 | mean r +0.004% | freeze hit 0.0%
+
+=== E k2.5 lev cap w1 (cap at index +20%) ===
+  MC vol    3%: attack edge  -0.00% +-0.01 of stake | DP bound  +0.00% | always-2x (no shaping)  +0.01% +-0.03 | mean r +0.000% | freeze hit 0.0%
+  MC vol    5%: attack edge  +0.04% +-0.05 of stake | DP bound  +0.00% | always-2x (no shaping)  +0.03% +-0.06 | mean r -0.007% | freeze hit 0.0%
+  MC vol    8%: attack edge  +0.15% +-0.08 of stake | DP bound  +0.17% | always-2x (no shaping)  +0.14% +-0.09 | mean r +0.003% | freeze hit 0.0%
+  MC vol   12%: attack edge  +1.72% +-0.12 of stake | DP bound  +1.84% | always-2x (no shaping)  +1.21% +-0.12 | mean r -0.003% | freeze hit 0.0%
+  MC vol    8% + one 6% jump/day: attack edge  +0.76% +-0.11 of stake | DP bound  +0.77% | always-2x (no shaping)  +0.72% +-0.11 | mean r +0.003% | freeze hit 0.0%
+
+=== F freeze k2.5 w2 (cap at index +20%) ===
+  MC vol    3%: attack edge  +0.01% +-0.06 of stake | DP bound  +0.00% | always-2x (no shaping)  -0.01% +-0.07 | mean r -0.001% | freeze hit 0.2%
+  MC vol    5%: attack edge  +0.20% +-0.10 of stake | DP bound  +0.14% | always-2x (no shaping)  +0.14% +-0.11 | mean r -0.020% | freeze hit 5.7%
+  MC vol    8%: attack edge  +0.53% +-0.16 of stake | DP bound  +0.86% | always-2x (no shaping)  +0.29% +-0.16 | mean r -0.008% | freeze hit 23.3%
+  MC vol   12%: attack edge  +0.99% +-0.20 of stake | DP bound  +2.26% | always-2x (no shaping)  +0.71% +-0.20 | mean r +0.023% | freeze hit 42.2%
+  MC vol    8% + one 6% jump/day: attack edge  +2.46% +-0.17 of stake | DP bound  +2.41% | always-2x (no shaping)  +0.37% +-0.18 | mean r -0.084% | freeze hit 29.6%
+
+=== G freeze+taper j2% k2.5 (cap at index +20%) ===
+  MC vol    3%: attack edge  +0.00% +-0.00 of stake | DP bound  +0.00% | always-2x (no shaping)  -0.08% +-0.07 | mean r +0.000% | freeze hit 0.0%
+  MC vol    5%: attack edge  +0.00% +-0.00 of stake | DP bound  +0.00% | always-2x (no shaping)  +0.06% +-0.11 | mean r +0.000% | freeze hit 0.0%
+  MC vol    8%: attack edge  +0.00% +-0.00 of stake | DP bound  +0.00% | always-2x (no shaping)  +0.20% +-0.16 | mean r +0.000% | freeze hit 0.0%
+  MC vol   12%: attack edge  +0.42% +-0.19 of stake | DP bound  +0.44% | always-2x (no shaping)  +0.24% +-0.20 | mean r -0.066% | freeze hit 9.4%
+  MC vol    8% + one 6% jump/day: attack edge  +1.78% +-0.17 of stake | DP bound  +1.37% | always-2x (no shaping)  +0.49% +-0.18 | mean r -0.054% | freeze hit 10.4%
+
+=== H freeze+taper j5% k2.5 (cap at index +20%) ===
+  MC vol    3%: attack edge  +0.00% +-0.00 of stake | DP bound  +0.00% | always-2x (no shaping)  -0.08% +-0.07 | mean r +0.000% | freeze hit 0.0%
+  MC vol    5%: attack edge  +0.00% +-0.00 of stake | DP bound  +0.00% | always-2x (no shaping)  +0.17% +-0.11 | mean r +0.000% | freeze hit 0.0%
+  MC vol    8%: attack edge  +0.00% +-0.00 of stake | DP bound  +0.00% | always-2x (no shaping)  -0.03% +-0.15 | mean r +0.000% | freeze hit 0.0%
+  MC vol   12%: attack edge  +0.00% +-0.00 of stake | DP bound  +0.00% | always-2x (no shaping)  +0.27% +-0.19 | mean r +0.000% | freeze hit 0.0%
+  MC vol    8% + one 6% jump/day: attack edge  +0.34% +-0.17 of stake | DP bound  +0.59% | always-2x (no shaping)  +1.33% +-0.17 | mean r +0.055% | freeze hit 10.0%

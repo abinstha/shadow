@@ -1,0 +1,70 @@
+{
+  "binary": {
+    "encoding": "hex",
+    "data": [
+      "504e4155"
+    ]
+  },
+  "parsed": [
+    {
+      "id": "ef0d8b6fda2ceba41da15d4095d1da392a0d2f8ed0c6c7bc0f4cfac8c280b56d",
+      "price": {
+        "price": "5764524863",
+        "conf": "2373117",
+        "expo": -8,
+        "publish_time": 1796451366
+      },
+      "ema_price": {
+        "price": "5717603560",
+        "conf": "2746407",
+        "expo": -8,
+        "publish_time": 1796451366
+      },
+      "metadata": {
+        "slot": 477672639,
+        "proof_available_time": 1796451367,
+        "prev_publish_time": 1796451365
+      }
+    },
+    {
+      "id": "e62df6c8b4a85fe1a67db44dc12de5db330f7ac66b72dc658afedf0f4a415b43",
+      "price": {
+        "price": "4445630000000",
+        "conf": "4325000000",
+        "expo": -8,
+        "publish_time": 1796450757
+      },
+      "ema_price": {
+        "price": "4453973654000",
+        "conf": "3877591981",
+        "expo": -8,
+        "publish_time": 1796450757
+      },
+      "metadata": {
+        "slot": 477669823,
+        "proof_available_time": 1796450758,
+        "prev_publish_time": 1796450756
+      }
+    },
+    {
+      "id": "ff61491a931112ddf1bd8147cd1b641375f79f5825126d665480874634fd0ace",
+      "price": {
+        "price": "132676192530",
+        "conf": "360784652",
+        "expo": -8,
+        "publish_time": 1796425680
+      },
+      "ema_price": {
+        "price": "146255443900",
+        "conf": "169970573",
+        "expo": -8,
+        "publish_time": 1796425680
+      },
+      "metadata": {
+        "slot": 477552547,
+        "proof_available_time": 1796425681,
+        "prev_publish_time": 1796425680
+      }
+    }
+  ]
+}

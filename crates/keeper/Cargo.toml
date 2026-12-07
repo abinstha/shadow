@@ -1,0 +1,37 @@
+[package]
+name = "keeper"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Shadow keeper: steps the indexes every 60 s and writes the API database"
+
+[dependencies]
+# The program's own rules (post_step, register_round, settle_round), so the
+# keeper computes the index exactly as the program does.
+shadow = { path = "../../programs/shadow", features = ["no-entrypoint"] }
+index-math = { path = "../index-math" }
+phoenix-reader = { path = "../phoenix-reader" }
+price-feed = { path = "../price-feed" }
+# Schema and DB setup (WAL) shared with the read API.
+api = { path = "../api" }
+rusqlite = { version = "0.43", features = ["bundled"] }
+# Same major version phoenix-reader uses.
+solana-pubkey = "4"
+# --submit: instruction builders, PDAs and decoders from the program crate, and
+# the same Solana client versions shadow-client uses.
+shadow-client = { path = "../shadow-client" }
+solana-rpc-client = { version = "3.1", default-features = false }
+solana-rpc-client-api = "3.1"
+solana-keypair = "3"
+solana-signer = "3"
+solana-transaction = { version = "3", features = ["bincode"] }
+tokio = { version = "1.54", features = ["rt-multi-thread", "macros", "time", "signal"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+thiserror = "2"
+
+[dev-dependencies]
+axum = "0.8.9"
+tower = { version = "0.5", features = ["util"] }
+http-body-util = "0.1"
+serde_json = "1"

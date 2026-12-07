@@ -1,0 +1,13 @@
+=== CROSS-TEST: design-A attack policy and churn policy under each design (MC, fee as given and fee 0.00035) ===
+  vol   8%      | A current k2.5 w2 clamp@end        | A-policy edge  +4.89% +-0.21 | churn, no index fee  +0.79% +-0.52 | churn, index fee 3.5bps +100.00%
+  vol   8%      | F freeze k2.5 w2                   | A-policy edge  +0.49% +-0.22 | churn, no index fee  -0.34% +-0.55 | churn, index fee 3.5bps  +99.94%
+  vol   8%      | H freeze+taper j5% k2.5            | A-policy edge  -0.02% +-0.21 | churn, no index fee  +0.09% +-0.53 | churn, index fee 3.5bps  +99.98%
+  vol   8%      | I taper j5% + bucket clip 5% k2.5  | A-policy edge  +0.27% +-0.21 | churn, no index fee  +0.36% +-0.52 | churn, index fee 3.5bps +100.00%
+  vol  12%      | A current k2.5 w2 clamp@end        | A-policy edge +15.49% +-0.25 | churn, no index fee  +3.62% +-0.66 | churn, index fee 3.5bps +100.00%
+  vol  12%      | F freeze k2.5 w2                   | A-policy edge  +1.37% +-0.28 | churn, no index fee  +0.43% +-0.73 | churn, index fee 3.5bps  +99.90%
+  vol  12%      | H freeze+taper j5% k2.5            | A-policy edge  +0.24% +-0.27 | churn, no index fee  -0.17% +-0.70 | churn, index fee 3.5bps  +99.88%
+  vol  12%      | I taper j5% + bucket clip 5% k2.5  | A-policy edge  +0.08% +-0.27 | churn, no index fee  -0.01% +-0.70 | churn, index fee 3.5bps +100.00%
+  vol   8%+jump | A current k2.5 w2 clamp@end        | A-policy edge +10.21% +-0.23 | churn, no index fee  +1.44% +-0.52 | churn, index fee 3.5bps +100.00%
+  vol   8%+jump | F freeze k2.5 w2                   | A-policy edge  +1.92% +-0.25 | churn, no index fee  +0.74% +-0.54 | churn, index fee 3.5bps +100.00%
+  vol   8%+jump | H freeze+taper j5% k2.5            | A-policy edge  +1.23% +-0.24 | churn, no index fee  +0.19% +-0.52 | churn, index fee 3.5bps +100.00%
+  vol   8%+jump | I taper j5% + bucket clip 5% k2.5  | A-policy edge  -0.15% +-0.23 | churn, no index fee  -0.62% +-0.52 | churn, index fee 3.5bps +100.00%

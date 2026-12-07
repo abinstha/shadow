@@ -1,0 +1,6 @@
+slot 477678441
+program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih
+config 2zskx2iyCvb6Stg7RBZkt1f6MrF4dpYtMG3yMvKwqtUZ global_config.bin
+pam 2nHGAaEw3D5dd4hVueaUNoygkQFmoeKqRQWnSPqSMFUC perp_asset_map.bin
+gti HCrPXLByGqRh2szQi3gj7oRdRVBNi1gccAyn4CQCT3HK gti_0.bin
+atb 2U32rSzzrQS3eVmGHsnbw5kcqKF3wQXpHGd3hMq5YJok atb_0.bin

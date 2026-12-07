@@ -1,0 +1,11 @@
+target/
+node_modules/
+.next/
+*.sqlite
+.env
+simulator/data/
+simulator/sim
+.anchor/
+test-ledger/
+*.sqlite-wal
+*.sqlite-shm

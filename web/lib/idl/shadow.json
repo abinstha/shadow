@@ -1,0 +1,2901 @@
+{
+  "address": "7FKuKJfqQEKLg4zGBaj2XL4nfA62Y8pMfsTgZJjLHvuq",
+  "metadata": {
+    "name": "shadow",
+    "version": "0.1.0",
+    "spec": "0.1.0",
+    "description": "Shadow: Back or Fade an index of Phoenix perp traders"
+  },
+  "instructions": [
+    {
+      "name": "claim",
+      "docs": [
+        "Pays matched payout plus refund. One claim per position."
+      ],
+      "discriminator": [
+        62,
+        198,
+        214,
+        193,
+        213,
+        159,
+        108,
+        210
+      ],
+      "accounts": [
+        {
+          "name": "owner",
+          "signer": true,
+          "relations": [
+            "position"
+          ]
+        },
+        {
+          "name": "config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "round",
+          "writable": true,
+          "relations": [
+            "position"
+          ]
+        },
+        {
+          "name": "position",
+          "writable": true
+        },
+        {
+          "name": "usdc_mint"
+        },
+        {
+          "name": "owner_token",
+          "writable": true
+        },
+        {
+          "name": "vault",
+          "writable": true
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "claim_combo",
+      "docs": [
+        "Pays matched payout plus refund of a combo position. One claim per position."
+      ],
+      "discriminator": [
+        201,
+        231,
+        104,
+        81,
+        123,
+        31,
+        200,
+        3
+      ],
+      "accounts": [
+        {
+          "name": "owner",
+          "signer": true,
+          "relations": [
+            "position"
+          ]
+        },
+        {
+          "name": "config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "round",
+          "writable": true,
+          "relations": [
+            "position"
+          ]
+        },
+        {
+          "name": "position",
+          "writable": true
+        },
+        {
+          "name": "usdc_mint"
+        },
+        {
+          "name": "owner_token",
+          "writable": true
+        },
+        {
+          "name": "vault",
+          "writable": true
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "create_index",
+      "docs": [
+        "Admin creates an index. Members are informational (at most 10)."
+      ],
+      "discriminator": [
+        205,
+        71,
+        124,
+        117,
+        143,
+        136,
+        104,
+        192
+      ],
+      "accounts": [
+        {
+          "name": "admin",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "index",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  105,
+                  110,
+                  100,
+                  101,
+                  120
+                ]
+              },
+              {
+                "kind": "arg",
+                "path": "id"
+              }
+            ]
+          }
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "id",
+          "type": "u64"
+        },
+        {
+          "name": "members",
+          "type": {
+            "vec": "pubkey"
+          }
+        }
+      ]
+    },
+    {
+      "name": "deposit",
+      "docs": [
+        "Deposit test USDC on one side before start_ts."
+      ],
+      "discriminator": [
+        242,
+        35,
+        198,
+        137,
+        82,
+        225,
+        242,
+        182
+      ],
+      "accounts": [
+        {
+          "name": "owner",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "round",
+          "writable": true
+        },
+        {
+          "name": "position",
+          "writable": true
+        },
+        {
+          "name": "usdc_mint"
+        },
+        {
+          "name": "owner_token",
+          "writable": true
+        },
+        {
+          "name": "vault",
+          "writable": true
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "side",
+          "type": {
+            "defined": {
+              "name": "Side"
+            }
+          }
+        },
+        {
+          "name": "amount",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "deposit_combo",
+      "docs": [
+        "Deposit test USDC on one side of a combo round before start_ts."
+      ],
+      "discriminator": [
+        229,
+        166,
+        153,
+        49,
+        210,
+        103,
+        14,
+        221
+      ],
+      "accounts": [
+        {
+          "name": "owner",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "round",
+          "writable": true
+        },
+        {
+          "name": "position",
+          "writable": true
+        },
+        {
+          "name": "usdc_mint"
+        },
+        {
+          "name": "owner_token",
+          "writable": true
+        },
+        {
+          "name": "vault",
+          "writable": true
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "side",
+          "type": {
+            "defined": {
+              "name": "Side"
+            }
+          }
+        },
+        {
+          "name": "amount",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "expire_combo_round",
+      "docs": [
+        "Anyone: full refunds when the round cannot settle (ring passed, or 24 h",
+        "after end_ts with the feed short of end_ts). Not blocked by pause."
+      ],
+      "discriminator": [
+        22,
+        17,
+        47,
+        24,
+        215,
+        210,
+        65,
+        212
+      ],
+      "accounts": [
+        {
+          "name": "feed",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  102,
+                  101,
+                  101,
+                  100
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "round",
+          "writable": true
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "expire_round",
+      "docs": [
+        "Exit path when post_step stops: refunds every deposit of a round whose",
+        "start (or end) value is still missing EXPIRE_AFTER_SECS after start_ts",
+        "(or end_ts). Permissionless and not blocked by pause."
+      ],
+      "discriminator": [
+        238,
+        222,
+        71,
+        141,
+        104,
+        222,
+        76,
+        248
+      ],
+      "accounts": [
+        {
+          "name": "index",
+          "writable": true,
+          "relations": [
+            "round"
+          ]
+        },
+        {
+          "name": "round",
+          "writable": true
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "faucet",
+      "docs": [
+        "Mints up to FAUCET_MAX test USDC to any token account of the test mint."
+      ],
+      "discriminator": [
+        0,
+        98,
+        59,
+        30,
+        144,
+        142,
+        113,
+        12
+      ],
+      "accounts": [
+        {
+          "name": "user",
+          "signer": true
+        },
+        {
+          "name": "config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "usdc_mint",
+          "writable": true
+        },
+        {
+          "name": "to",
+          "writable": true
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        }
+      ],
+      "args": [
+        {
+          "name": "amount",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "init_config",
+      "docs": [
+        "Creates config, the test-USDC mint and the vault. The payer becomes admin."
+      ],
+      "discriminator": [
+        23,
+        235,
+        115,
+        232,
+        168,
+        96,
+        1,
+        231
+      ],
+      "accounts": [
+        {
+          "name": "admin",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "config",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "usdc_mint",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  117,
+                  115,
+                  100,
+                  99,
+                  95,
+                  109,
+                  105,
+                  110,
+                  116
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "keeper",
+          "type": "pubkey"
+        }
+      ]
+    },
+    {
+      "name": "init_feed",
+      "docs": [
+        "Admin creates the shared combo feed (PDA `[\"feed\"]`, zero-copy, about 9.4 KB)."
+      ],
+      "discriminator": [
+        203,
+        50,
+        143,
+        146,
+        170,
+        34,
+        46,
+        93
+      ],
+      "accounts": [
+        {
+          "name": "admin",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "feed",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  102,
+                  101,
+                  101,
+                  100
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "open_combo_round",
+      "docs": [
+        "Anyone opens a combo round; the payer pays rent. `members`: 5..=10 universe",
+        "slots, strictly increasing. Step-aligned start in the future (at most 1 h",
+        "ahead), duration a multiple of 60 in [300, 1200]. Blocked by pause."
+      ],
+      "discriminator": [
+        56,
+        184,
+        157,
+        108,
+        107,
+        195,
+        52,
+        3
+      ],
+      "accounts": [
+        {
+          "name": "payer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "feed",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  102,
+                  101,
+                  101,
+                  100
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "round",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  109,
+                  98,
+                  111
+                ]
+              },
+              {
+                "kind": "arg",
+                "path": "members"
+              },
+              {
+                "kind": "arg",
+                "path": "start_ts"
+              }
+            ]
+          }
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "members",
+          "type": "bytes"
+        },
+        {
+          "name": "start_ts",
+          "type": "i64"
+        },
+        {
+          "name": "duration_secs",
+          "type": "u32"
+        }
+      ]
+    },
+    {
+      "name": "open_round",
+      "docs": [
+        "Keeper opens a round: step-aligned start in the future,",
+        "end = start + duration_secs (a multiple of 60 in [300, 86_400])."
+      ],
+      "discriminator": [
+        66,
+        235,
+        123,
+        240,
+        8,
+        35,
+        185,
+        159
+      ],
+      "accounts": [
+        {
+          "name": "keeper",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "index",
+          "writable": true
+        },
+        {
+          "name": "round",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  114,
+                  111,
+                  117,
+                  110,
+                  100
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "index"
+              },
+              {
+                "kind": "arg",
+                "path": "start_ts"
+              }
+            ]
+          }
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "start_ts",
+          "type": "i64"
+        },
+        {
+          "name": "duration_secs",
+          "type": "u32"
+        }
+      ]
+    },
+    {
+      "name": "pause",
+      "docs": [
+        "Admin sets the pause flag. Paused blocks deposit and post_step."
+      ],
+      "discriminator": [
+        211,
+        22,
+        221,
+        251,
+        74,
+        121,
+        193,
+        47
+      ],
+      "accounts": [
+        {
+          "name": "admin",
+          "signer": true
+        },
+        {
+          "name": "config",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "args": [
+        {
+          "name": "paused",
+          "type": "bool"
+        }
+      ]
+    },
+    {
+      "name": "post_feed",
+      "docs": [
+        "Keeper posts one feed step: prices and every universe trader's weights.",
+        "Same input rules as post_step. Blocked by pause."
+      ],
+      "discriminator": [
+        155,
+        152,
+        108,
+        152,
+        92,
+        6,
+        5,
+        216
+      ],
+      "accounts": [
+        {
+          "name": "keeper",
+          "signer": true
+        },
+        {
+          "name": "config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "feed",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  102,
+                  101,
+                  101,
+                  100
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "args": [
+        {
+          "name": "step_ts",
+          "type": "i64"
+        },
+        {
+          "name": "prices",
+          "type": {
+            "array": [
+              "u64",
+              3
+            ]
+          }
+        },
+        {
+          "name": "publish_times",
+          "type": {
+            "array": [
+              "i64",
+              3
+            ]
+          }
+        },
+        {
+          "name": "weights",
+          "type": {
+            "array": [
+              {
+                "array": [
+                  "i32",
+                  3
+                ]
+              },
+              20
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "post_step",
+      "docs": [
+        "Keeper posts one step. The program applies lag, clip and the combined limit."
+      ],
+      "discriminator": [
+        185,
+        128,
+        237,
+        111,
+        74,
+        3,
+        158,
+        240
+      ],
+      "accounts": [
+        {
+          "name": "keeper",
+          "signer": true
+        },
+        {
+          "name": "config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "index",
+          "writable": true
+        }
+      ],
+      "args": [
+        {
+          "name": "step_ts",
+          "type": "i64"
+        },
+        {
+          "name": "observed_weights",
+          "type": {
+            "array": [
+              "i32",
+              3
+            ]
+          }
+        },
+        {
+          "name": "prices",
+          "type": {
+            "array": [
+              "u64",
+              3
+            ]
+          }
+        },
+        {
+          "name": "publish_times",
+          "type": {
+            "array": [
+              "i64",
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "set_universe",
+      "docs": [
+        "Admin sets the universe (5..=20 distinct traders). Refused while any combo",
+        "round is Open or Live. Clears the feed ring."
+      ],
+      "discriminator": [
+        184,
+        182,
+        250,
+        89,
+        86,
+        216,
+        4,
+        117
+      ],
+      "accounts": [
+        {
+          "name": "admin",
+          "signer": true
+        },
+        {
+          "name": "config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "feed",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  102,
+                  101,
+                  101,
+                  100
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "args": [
+        {
+          "name": "traders",
+          "type": {
+            "vec": "pubkey"
+          }
+        }
+      ]
+    },
+    {
+      "name": "settle_combo_round",
+      "docs": [
+        "Anyone, after end_ts: replays every step of the round from the feed ring."
+      ],
+      "discriminator": [
+        26,
+        233,
+        108,
+        57,
+        169,
+        201,
+        57,
+        51
+      ],
+      "accounts": [
+        {
+          "name": "feed",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  102,
+                  101,
+                  101,
+                  100
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "round",
+          "writable": true
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "settle_round",
+      "docs": [
+        "Stores the end value (captured by post_step at end_ts) and final return.",
+        "Permissionless."
+      ],
+      "discriminator": [
+        40,
+        101,
+        18,
+        1,
+        31,
+        129,
+        52,
+        77
+      ],
+      "accounts": [
+        {
+          "name": "index",
+          "writable": true,
+          "relations": [
+            "round"
+          ]
+        },
+        {
+          "name": "round",
+          "writable": true
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "start_combo_round",
+      "docs": [
+        "Anyone, at or after start_ts: fixes matched_total (one side empty: refund-only)."
+      ],
+      "discriminator": [
+        28,
+        222,
+        100,
+        95,
+        9,
+        35,
+        223,
+        87
+      ],
+      "accounts": [
+        {
+          "name": "feed",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  102,
+                  101,
+                  101,
+                  100
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "round",
+          "writable": true
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "start_round",
+      "docs": [
+        "Fixes matched_total and the start value (captured by post_step at start_ts).",
+        "Permissionless."
+      ],
+      "discriminator": [
+        144,
+        144,
+        43,
+        7,
+        193,
+        42,
+        217,
+        215
+      ],
+      "accounts": [
+        {
+          "name": "index",
+          "writable": true,
+          "relations": [
+            "round"
+          ]
+        },
+        {
+          "name": "round",
+          "writable": true
+        }
+      ],
+      "args": []
+    }
+  ],
+  "accounts": [
+    {
+      "name": "ComboPosition",
+      "discriminator": [
+        161,
+        237,
+        242,
+        182,
+        20,
+        33,
+        91,
+        214
+      ]
+    },
+    {
+      "name": "ComboRound",
+      "discriminator": [
+        45,
+        33,
+        39,
+        199,
+        220,
+        59,
+        107,
+        162
+      ]
+    },
+    {
+      "name": "Config",
+      "discriminator": [
+        155,
+        12,
+        170,
+        224,
+        30,
+        250,
+        204,
+        130
+      ]
+    },
+    {
+      "name": "Feed",
+      "discriminator": [
+        69,
+        191,
+        16,
+        227,
+        132,
+        187,
+        84,
+        227
+      ]
+    },
+    {
+      "name": "IndexAccount",
+      "discriminator": [
+        74,
+        51,
+        72,
+        131,
+        206,
+        181,
+        217,
+        145
+      ]
+    },
+    {
+      "name": "Position",
+      "discriminator": [
+        170,
+        188,
+        143,
+        228,
+        122,
+        64,
+        247,
+        208
+      ]
+    },
+    {
+      "name": "Round",
+      "discriminator": [
+        87,
+        127,
+        165,
+        51,
+        73,
+        78,
+        116,
+        174
+      ]
+    }
+  ],
+  "events": [
+    {
+      "name": "Claimed",
+      "discriminator": [
+        217,
+        192,
+        123,
+        72,
+        108,
+        150,
+        248,
+        33
+      ]
+    },
+    {
+      "name": "ComboClaimed",
+      "discriminator": [
+        203,
+        203,
+        119,
+        224,
+        11,
+        83,
+        180,
+        150
+      ]
+    },
+    {
+      "name": "ComboDeposited",
+      "discriminator": [
+        20,
+        133,
+        70,
+        16,
+        209,
+        214,
+        121,
+        151
+      ]
+    },
+    {
+      "name": "ComboExpired",
+      "discriminator": [
+        152,
+        89,
+        118,
+        228,
+        254,
+        218,
+        15,
+        204
+      ]
+    },
+    {
+      "name": "ComboOpened",
+      "discriminator": [
+        57,
+        139,
+        240,
+        192,
+        168,
+        206,
+        180,
+        26
+      ]
+    },
+    {
+      "name": "ComboSettled",
+      "discriminator": [
+        98,
+        35,
+        128,
+        90,
+        48,
+        4,
+        59,
+        152
+      ]
+    },
+    {
+      "name": "ComboStarted",
+      "discriminator": [
+        219,
+        149,
+        232,
+        86,
+        184,
+        204,
+        115,
+        58
+      ]
+    },
+    {
+      "name": "Deposited",
+      "discriminator": [
+        111,
+        141,
+        26,
+        45,
+        161,
+        35,
+        100,
+        57
+      ]
+    },
+    {
+      "name": "FeedPosted",
+      "discriminator": [
+        115,
+        3,
+        90,
+        181,
+        201,
+        151,
+        232,
+        205
+      ]
+    },
+    {
+      "name": "RoundExpired",
+      "discriminator": [
+        93,
+        120,
+        89,
+        173,
+        92,
+        124,
+        70,
+        38
+      ]
+    },
+    {
+      "name": "RoundOpened",
+      "discriminator": [
+        99,
+        173,
+        228,
+        72,
+        142,
+        57,
+        109,
+        178
+      ]
+    },
+    {
+      "name": "RoundSettled",
+      "discriminator": [
+        249,
+        225,
+        66,
+        54,
+        157,
+        200,
+        234,
+        222
+      ]
+    },
+    {
+      "name": "RoundStarted",
+      "discriminator": [
+        180,
+        209,
+        2,
+        244,
+        238,
+        48,
+        170,
+        120
+      ]
+    },
+    {
+      "name": "StepPosted",
+      "discriminator": [
+        159,
+        60,
+        217,
+        158,
+        220,
+        4,
+        180,
+        226
+      ]
+    },
+    {
+      "name": "UniverseSet",
+      "discriminator": [
+        214,
+        112,
+        121,
+        237,
+        76,
+        79,
+        180,
+        85
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "code": 6000,
+      "name": "NotKeeper",
+      "msg": "signer is not the configured keeper"
+    },
+    {
+      "code": 6001,
+      "name": "NotAdmin",
+      "msg": "signer is not the configured admin"
+    },
+    {
+      "code": 6002,
+      "name": "Paused",
+      "msg": "program is paused"
+    },
+    {
+      "code": 6003,
+      "name": "FaucetAmount",
+      "msg": "faucet amount must be in 1..=FAUCET_MAX (1,000 USDC)"
+    },
+    {
+      "code": 6004,
+      "name": "TooManyMembers",
+      "msg": "index has more than MAX_MEMBERS (10) members"
+    },
+    {
+      "code": 6005,
+      "name": "NotStepAligned",
+      "msg": "timestamp is not a positive multiple of STEP_SECS"
+    },
+    {
+      "code": 6006,
+      "name": "StepNotAfterLast",
+      "msg": "step_ts must be greater than the last step"
+    },
+    {
+      "code": 6007,
+      "name": "StepInFuture",
+      "msg": "step_ts is in the future"
+    },
+    {
+      "code": 6008,
+      "name": "ZeroPrice",
+      "msg": "price is zero"
+    },
+    {
+      "code": 6009,
+      "name": "PublishTimeDecreased",
+      "msg": "publish_time is before the last publish_time of this asset"
+    },
+    {
+      "code": 6010,
+      "name": "PublishTimeInFuture",
+      "msg": "publish_time is in the future"
+    },
+    {
+      "code": 6011,
+      "name": "PriceTooOld",
+      "msg": "publish_time is more than MAX_PRICE_AGE_SECS (120 s) before step_ts"
+    },
+    {
+      "code": 6012,
+      "name": "StartNotInFuture",
+      "msg": "round start must be in the future and after the last step"
+    },
+    {
+      "code": 6013,
+      "name": "RoundExists",
+      "msg": "a round with this start_ts is already registered on the index"
+    },
+    {
+      "code": 6014,
+      "name": "RoundSlotsFull",
+      "msg": "all round slots on the index are in use"
+    },
+    {
+      "code": 6015,
+      "name": "RoundNotRegistered",
+      "msg": "round is not registered on this index"
+    },
+    {
+      "code": 6016,
+      "name": "WrongRoundStatus",
+      "msg": "round is not in the required status"
+    },
+    {
+      "code": 6017,
+      "name": "DepositClosed",
+      "msg": "deposits close at start_ts"
+    },
+    {
+      "code": 6018,
+      "name": "ZeroAmount",
+      "msg": "amount must be greater than zero"
+    },
+    {
+      "code": 6019,
+      "name": "RoundNotStarted",
+      "msg": "round has not reached start_ts yet"
+    },
+    {
+      "code": 6020,
+      "name": "StartValueMissing",
+      "msg": "no index value posted at or after start_ts yet"
+    },
+    {
+      "code": 6021,
+      "name": "EndValueMissing",
+      "msg": "no index value posted at or after end_ts yet"
+    },
+    {
+      "code": 6022,
+      "name": "ExpiryNotReached",
+      "msg": "round cannot expire yet: EXPIRE_AFTER_SECS have not passed since the missing value's timestamp"
+    },
+    {
+      "code": 6023,
+      "name": "ValueCaptured",
+      "msg": "round value was captured: use start_round or settle_round, not expire_round"
+    },
+    {
+      "code": 6024,
+      "name": "AlreadyClaimed",
+      "msg": "position already claimed"
+    },
+    {
+      "code": 6025,
+      "name": "PayoutExceedsDeposits",
+      "msg": "claims would exceed the round's deposits"
+    },
+    {
+      "code": 6026,
+      "name": "Overflow",
+      "msg": "arithmetic overflow"
+    },
+    {
+      "code": 6027,
+      "name": "MathOverflow",
+      "msg": "index math: overflow or result out of range"
+    },
+    {
+      "code": 6028,
+      "name": "MathZeroPrice",
+      "msg": "index math: zero price"
+    },
+    {
+      "code": 6029,
+      "name": "MathDivByZero",
+      "msg": "index math: division by zero"
+    },
+    {
+      "code": 6030,
+      "name": "RoundDuration",
+      "msg": "duration_secs must be a multiple of 60 in [MIN_ROUND_SECS, MAX_ROUND_SECS] = [300, 86400]"
+    },
+    {
+      "code": 6031,
+      "name": "UniverseSize",
+      "msg": "universe must hold UNIVERSE_MIN..=UNIVERSE_MAX (5..=20) distinct, non-default traders"
+    },
+    {
+      "code": 6032,
+      "name": "ComboRoundsActive",
+      "msg": "set_universe is refused while a combo round is Open or Live"
+    },
+    {
+      "code": 6033,
+      "name": "ComboMembers",
+      "msg": "combo members must be 5..=10 universe slots, strictly increasing, each < universe_len"
+    },
+    {
+      "code": 6034,
+      "name": "ComboDuration",
+      "msg": "combo duration_secs must be a multiple of 60 in [COMBO_MIN_SECS, COMBO_MAX_SECS] = [300, 1200]"
+    },
+    {
+      "code": 6035,
+      "name": "ComboStartTooFar",
+      "msg": "combo start_ts is more than COMBO_MAX_LEAD_SECS (3600 s) ahead"
+    },
+    {
+      "code": 6036,
+      "name": "FeedNotReached",
+      "msg": "feed has not reached end_ts yet: wait for post_feed"
+    },
+    {
+      "code": 6037,
+      "name": "FeedRingPassed",
+      "msg": "feed ring no longer holds start_ts - 2 steps: the round cannot settle, use expire_combo_round"
+    },
+    {
+      "code": 6038,
+      "name": "ComboCanSettle",
+      "msg": "combo round can still settle: use settle_combo_round, not expire_combo_round"
+    }
+  ],
+  "types": [
+    {
+      "name": "Claimed",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "round",
+            "type": "pubkey"
+          },
+          {
+            "name": "owner",
+            "type": "pubkey"
+          },
+          {
+            "name": "amount",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ComboClaimed",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "round",
+            "type": "pubkey"
+          },
+          {
+            "name": "owner",
+            "type": "pubkey"
+          },
+          {
+            "name": "amount",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ComboDeposited",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "round",
+            "type": "pubkey"
+          },
+          {
+            "name": "owner",
+            "type": "pubkey"
+          },
+          {
+            "name": "side",
+            "type": {
+              "defined": {
+                "name": "Side"
+              }
+            }
+          },
+          {
+            "name": "amount",
+            "type": "u64"
+          },
+          {
+            "name": "offset",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ComboExpired",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "round",
+            "type": "pubkey"
+          },
+          {
+            "name": "expired_at",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ComboOpened",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "round",
+            "type": "pubkey"
+          },
+          {
+            "name": "opener",
+            "type": "pubkey"
+          },
+          {
+            "name": "members",
+            "type": "bytes"
+          },
+          {
+            "name": "universe_epoch",
+            "type": "u64"
+          },
+          {
+            "name": "start_ts",
+            "type": "i64"
+          },
+          {
+            "name": "end_ts",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ComboPosition",
+      "docs": [
+        "One deposit in a combo round.",
+        "PDA seeds: `[\"combo_position\", round, owner, [side as u8]]` (Back = 0, Fade = 1)."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "owner",
+            "type": "pubkey"
+          },
+          {
+            "name": "round",
+            "type": "pubkey"
+          },
+          {
+            "name": "side",
+            "type": {
+              "defined": {
+                "name": "Side"
+              }
+            }
+          },
+          {
+            "name": "amount",
+            "type": "u64"
+          },
+          {
+            "name": "offset",
+            "docs": [
+              "Side total before this deposit (time priority for matching)."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "claimed",
+            "type": "bool"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ComboRound",
+      "docs": [
+        "One combo round: Back or Fade an equal-weight basket of 5..=10 universe traders.",
+        "PDA seeds: `[\"combo\", members (members_len bytes, sorted), start_ts as i64 LE]`."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "members",
+            "docs": [
+              "Universe slots, strictly increasing. Only the first `members_len` are set."
+            ],
+            "type": {
+              "array": [
+                "u8",
+                10
+              ]
+            }
+          },
+          {
+            "name": "members_len",
+            "type": "u8"
+          },
+          {
+            "name": "universe_epoch",
+            "docs": [
+              "`Feed.universe_epoch` when the round opened (which universe the slots index)."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "opener",
+            "docs": [
+              "Who paid the rent."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "start_ts",
+            "type": "i64"
+          },
+          {
+            "name": "end_ts",
+            "type": "i64"
+          },
+          {
+            "name": "end_value",
+            "docs": [
+              "Replayed index value at `end_ts` (1e9 scale, starts at INDEX_ONE). Set by settle."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "back_total",
+            "type": "u64"
+          },
+          {
+            "name": "fade_total",
+            "type": "u64"
+          },
+          {
+            "name": "matched_total",
+            "type": "u64"
+          },
+          {
+            "name": "final_return",
+            "docs": [
+              "Round return at 1e9 scale. Set by `settle_combo_round`."
+            ],
+            "type": "i64"
+          },
+          {
+            "name": "status",
+            "type": {
+              "defined": {
+                "name": "RoundStatus"
+              }
+            }
+          },
+          {
+            "name": "refund_only",
+            "docs": [
+              "True when one side was empty at start, or the round expired: full refunds."
+            ],
+            "type": "bool"
+          },
+          {
+            "name": "paid_out",
+            "docs": [
+              "Sum of all claims paid so far. Never exceeds `back_total + fade_total`."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "positions",
+            "type": "u32"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ComboSettled",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "round",
+            "type": "pubkey"
+          },
+          {
+            "name": "end_value",
+            "type": "u64"
+          },
+          {
+            "name": "final_return",
+            "type": "i64"
+          },
+          {
+            "name": "steps",
+            "type": "u32"
+          },
+          {
+            "name": "gap_steps",
+            "type": "u32"
+          },
+          {
+            "name": "no_weight_steps",
+            "type": "u32"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ComboStarted",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "round",
+            "type": "pubkey"
+          },
+          {
+            "name": "matched_total",
+            "type": "u64"
+          },
+          {
+            "name": "refund_only",
+            "type": "bool"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Config",
+      "docs": [
+        "Global settings. PDA seeds: `[\"config\"]`.",
+        "The config PDA is the mint authority of test USDC and the owner of the vault."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "admin",
+            "type": "pubkey"
+          },
+          {
+            "name": "keeper",
+            "type": "pubkey"
+          },
+          {
+            "name": "usdc_mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "vault",
+            "type": "pubkey"
+          },
+          {
+            "name": "paused",
+            "type": "bool"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Deposited",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "round",
+            "type": "pubkey"
+          },
+          {
+            "name": "owner",
+            "type": "pubkey"
+          },
+          {
+            "name": "side",
+            "type": {
+              "defined": {
+                "name": "Side"
+              }
+            }
+          },
+          {
+            "name": "amount",
+            "type": "u64"
+          },
+          {
+            "name": "offset",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Feed",
+      "docs": [
+        "The shared combo feed. PDA seeds: `[\"feed\"]`. Zero-copy, under the 10,240-byte",
+        "limit of an account created by CPI."
+      ],
+      "serialization": "bytemuck",
+      "repr": {
+        "kind": "c"
+      },
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "universe",
+            "docs": [
+              "Phoenix trader accounts users may pick, one per owner (keeper ranking)."
+            ],
+            "type": {
+              "array": [
+                "pubkey",
+                20
+              ]
+            }
+          },
+          {
+            "name": "universe_len",
+            "type": "u64"
+          },
+          {
+            "name": "universe_epoch",
+            "docs": [
+              "Incremented by every `set_universe`. Combo rounds record it."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "last_ts",
+            "docs": [
+              "Timestamp of the last `post_feed`. 0 means none yet."
+            ],
+            "type": "i64"
+          },
+          {
+            "name": "last_publish_times",
+            "type": {
+              "array": [
+                "i64",
+                3
+              ]
+            }
+          },
+          {
+            "name": "active_rounds",
+            "docs": [
+              "Combo rounds in status Open or Live. `set_universe` needs 0."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "entries",
+            "docs": [
+              "Ring of the last `FEED_STEPS` steps. Slot = (ts / STEP_SECS) % FEED_STEPS."
+            ],
+            "type": {
+              "array": [
+                {
+                  "defined": {
+                    "name": "FeedEntry"
+                  }
+                },
+                32
+              ]
+            }
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          },
+          {
+            "name": "_pad",
+            "type": {
+              "array": [
+                "u8",
+                7
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "FeedEntry",
+      "docs": [
+        "One feed step: prices and every universe trader's weights observed at `ts`.",
+        "`ts == 0` means the slot is empty."
+      ],
+      "serialization": "bytemuck",
+      "repr": {
+        "kind": "c"
+      },
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "ts",
+            "type": "i64"
+          },
+          {
+            "name": "prices",
+            "docs": [
+              "Prices at 1e8 scale, `[SOL, BTC, ETH]`."
+            ],
+            "type": {
+              "array": [
+                "u64",
+                3
+              ]
+            }
+          },
+          {
+            "name": "weights",
+            "docs": [
+              "Weights in bps per universe slot, observed at `ts`. Slots >= `universe_len` are unused."
+            ],
+            "type": {
+              "array": [
+                {
+                  "array": [
+                    "i32",
+                    3
+                  ]
+                },
+                20
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "FeedPosted",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "step_ts",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "IndexAccount",
+      "docs": [
+        "One index. PDA seeds: `[\"index\", id as u64 little-endian]`. Zero-copy (about 2.6 KB)."
+      ],
+      "serialization": "bytemuck",
+      "repr": {
+        "kind": "c"
+      },
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "id",
+            "type": "u64"
+          },
+          {
+            "name": "members",
+            "docs": [
+              "Trader pubkeys (informational). Only the first `members_len` are set."
+            ],
+            "type": {
+              "array": [
+                "pubkey",
+                10
+              ]
+            }
+          },
+          {
+            "name": "members_len",
+            "type": "u64"
+          },
+          {
+            "name": "value",
+            "docs": [
+              "Current index value at 1e9 scale."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "last_step_ts",
+            "docs": [
+              "Timestamp of the last posted step. 0 means no step yet."
+            ],
+            "type": "i64"
+          },
+          {
+            "name": "last_prices",
+            "docs": [
+              "Last prices at 1e8 scale, order `[SOL, BTC, ETH]`."
+            ],
+            "type": {
+              "array": [
+                "u64",
+                3
+              ]
+            }
+          },
+          {
+            "name": "last_publish_times",
+            "type": {
+              "array": [
+                "i64",
+                3
+              ]
+            }
+          },
+          {
+            "name": "last_applied",
+            "docs": [
+              "Weights applied in the last step (after lag and limit), for clients."
+            ],
+            "type": {
+              "array": [
+                "i32",
+                3
+              ]
+            }
+          },
+          {
+            "name": "_pad0",
+            "type": "i32"
+          },
+          {
+            "name": "weight_ring",
+            "docs": [
+              "Ring of observed weights. Slot = (ts / STEP_SECS) % WEIGHT_RING."
+            ],
+            "type": {
+              "array": [
+                {
+                  "defined": {
+                    "name": "WeightSlot"
+                  }
+                },
+                3
+              ]
+            }
+          },
+          {
+            "name": "value_ring",
+            "docs": [
+              "Ring of the last `VALUE_RING` (ts, value) pairs. `value_head` is the next write slot."
+            ],
+            "type": {
+              "array": [
+                {
+                  "defined": {
+                    "name": "ValuePoint"
+                  }
+                },
+                64
+              ]
+            }
+          },
+          {
+            "name": "value_head",
+            "type": "u64"
+          },
+          {
+            "name": "value_len",
+            "type": "u64"
+          },
+          {
+            "name": "rounds",
+            "type": {
+              "array": [
+                {
+                  "defined": {
+                    "name": "RoundSlot"
+                  }
+                },
+                32
+              ]
+            }
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          },
+          {
+            "name": "_pad1",
+            "type": {
+              "array": [
+                "u8",
+                7
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "Position",
+      "docs": [
+        "One deposit. PDA seeds: `[\"position\", round, owner, [side as u8]]`",
+        "(Back = 0, Fade = 1). So each wallet has at most one position per side per round."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "owner",
+            "type": "pubkey"
+          },
+          {
+            "name": "round",
+            "type": "pubkey"
+          },
+          {
+            "name": "side",
+            "type": {
+              "defined": {
+                "name": "Side"
+              }
+            }
+          },
+          {
+            "name": "amount",
+            "type": "u64"
+          },
+          {
+            "name": "offset",
+            "docs": [
+              "Side total before this deposit (time priority for matching)."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "claimed",
+            "type": "bool"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Round",
+      "docs": [
+        "One 24-hour round on one index.",
+        "PDA seeds: `[\"round\", index, start_ts as i64 little-endian]`."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "index",
+            "type": "pubkey"
+          },
+          {
+            "name": "start_ts",
+            "type": "i64"
+          },
+          {
+            "name": "end_ts",
+            "type": "i64"
+          },
+          {
+            "name": "start_value",
+            "type": "u64"
+          },
+          {
+            "name": "end_value",
+            "type": "u64"
+          },
+          {
+            "name": "back_total",
+            "type": "u64"
+          },
+          {
+            "name": "fade_total",
+            "type": "u64"
+          },
+          {
+            "name": "matched_total",
+            "type": "u64"
+          },
+          {
+            "name": "final_return",
+            "docs": [
+              "Round return at 1e9 scale. Set by `settle_round`."
+            ],
+            "type": "i64"
+          },
+          {
+            "name": "status",
+            "type": {
+              "defined": {
+                "name": "RoundStatus"
+              }
+            }
+          },
+          {
+            "name": "refund_only",
+            "docs": [
+              "True when one side was empty at start: every position gets its full refund."
+            ],
+            "type": "bool"
+          },
+          {
+            "name": "paid_out",
+            "docs": [
+              "Sum of all claims paid so far. Never exceeds `back_total + fade_total`."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "positions",
+            "type": "u32"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "RoundExpired",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "round",
+            "type": "pubkey"
+          },
+          {
+            "name": "expired_at",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "RoundOpened",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "index",
+            "type": "pubkey"
+          },
+          {
+            "name": "round",
+            "type": "pubkey"
+          },
+          {
+            "name": "start_ts",
+            "type": "i64"
+          },
+          {
+            "name": "end_ts",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "RoundSettled",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "round",
+            "type": "pubkey"
+          },
+          {
+            "name": "end_value",
+            "type": "u64"
+          },
+          {
+            "name": "final_return",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "RoundSlot",
+      "docs": [
+        "A round registered on the index. The program captures the round's start and end",
+        "values in `post_step`, so start/settle never depend on how quickly they are called."
+      ],
+      "serialization": "bytemuck",
+      "repr": {
+        "kind": "c"
+      },
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "start_ts",
+            "type": "i64"
+          },
+          {
+            "name": "end_ts",
+            "type": "i64"
+          },
+          {
+            "name": "start_value",
+            "type": "u64"
+          },
+          {
+            "name": "end_value",
+            "type": "u64"
+          },
+          {
+            "name": "used",
+            "type": "u8"
+          },
+          {
+            "name": "has_start",
+            "type": "u8"
+          },
+          {
+            "name": "has_end",
+            "type": "u8"
+          },
+          {
+            "name": "_pad",
+            "type": {
+              "array": [
+                "u8",
+                5
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "RoundStarted",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "round",
+            "type": "pubkey"
+          },
+          {
+            "name": "start_value",
+            "type": "u64"
+          },
+          {
+            "name": "matched_total",
+            "type": "u64"
+          },
+          {
+            "name": "refund_only",
+            "type": "bool"
+          }
+        ]
+      }
+    },
+    {
+      "name": "RoundStatus",
+      "type": {
+        "kind": "enum",
+        "variants": [
+          {
+            "name": "Open"
+          },
+          {
+            "name": "Live"
+          },
+          {
+            "name": "Settled"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Side",
+      "type": {
+        "kind": "enum",
+        "variants": [
+          {
+            "name": "Back"
+          },
+          {
+            "name": "Fade"
+          }
+        ]
+      }
+    },
+    {
+      "name": "StepPosted",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "index",
+            "type": "pubkey"
+          },
+          {
+            "name": "step_ts",
+            "type": "i64"
+          },
+          {
+            "name": "contiguous",
+            "type": "bool"
+          },
+          {
+            "name": "applied",
+            "type": {
+              "array": [
+                "i32",
+                3
+              ]
+            }
+          },
+          {
+            "name": "limit_bps",
+            "type": "u32"
+          },
+          {
+            "name": "rho",
+            "type": {
+              "array": [
+                "i64",
+                3
+              ]
+            }
+          },
+          {
+            "name": "value",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "UniverseSet",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "universe_len",
+            "type": "u64"
+          },
+          {
+            "name": "universe_epoch",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ValuePoint",
+      "docs": [
+        "One index value at a step."
+      ],
+      "serialization": "bytemuck",
+      "repr": {
+        "kind": "c"
+      },
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "ts",
+            "type": "i64"
+          },
+          {
+            "name": "value",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "WeightSlot",
+      "docs": [
+        "Weights observed at `ts`. `ts == 0` means the slot is empty."
+      ],
+      "serialization": "bytemuck",
+      "repr": {
+        "kind": "c"
+      },
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "ts",
+            "type": "i64"
+          },
+          {
+            "name": "w",
+            "type": {
+              "array": [
+                "i32",
+                3
+              ]
+            }
+          },
+          {
+            "name": "_pad",
+            "type": "i32"
+          }
+        ]
+      }
+    }
+  ]
+}

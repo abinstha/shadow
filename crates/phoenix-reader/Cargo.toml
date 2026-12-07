@@ -1,0 +1,20 @@
+[package]
+name = "phoenix-reader"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Reads Phoenix perps mainnet trader accounts (GTI/ATB) and turns them into Shadow weights"
+
+[dependencies]
+# Account views (GTI, ATB, GlobalConfig, PerpAssetMap) and math helpers.
+phoenix-rise = { version = "=0.14.0", default-features = false, features = ["accounts", "math"] }
+# Same major version phoenix-rise-accounts 0.14.0 uses (>=3, <5 resolves to 4.4.0).
+solana-pubkey = { version = "4", features = ["curve25519"] }
+reqwest = { version = "0.12", default-features = false, features = ["blocking", "json", "rustls-tls"] }
+serde_json = "1"
+base64 = "0.22"
+thiserror = "2"
+
+[dev-dependencies]
+# Example only: the basket uses the same averaging and limit as the program.
+index-math = { path = "../index-math" }

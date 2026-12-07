@@ -1,0 +1,41 @@
+[package]
+name = "shadow-client"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Shadow program client: PDAs, instruction builders, account decoders, shadow-admin CLI"
+
+[lib]
+name = "shadow_client"
+path = "src/lib.rs"
+
+[[bin]]
+name = "shadow-admin"
+path = "src/bin/shadow-admin.rs"
+
+[dependencies]
+# The program crate itself (no entrypoint): instruction data and account metas come from
+# the same Anchor-generated types the deployed program uses, so they cannot drift.
+shadow = { path = "../../programs/shadow", features = ["no-entrypoint"] }
+anchor-lang = "=1.2.2"
+anchor-spl = "=1.2.2"
+solana-rpc-client = { version = "3.1", default-features = false }
+solana-rpc-client-api = "3.1"
+solana-commitment-config = "3"
+solana-keypair = "3"
+solana-signer = "3"
+solana-transaction = { version = "3", features = ["bincode"] }
+clap = { version = "4", features = ["derive", "env"] }
+thiserror = "2"
+bytemuck = { version = "1.25", features = ["extern_crate_alloc"] }
+# shadow-admin set-universe --top: rank Phoenix traders at live prices.
+phoenix-reader = { path = "../phoenix-reader" }
+price-feed = { path = "../price-feed" }
+tokio = { version = "1.54", features = ["rt", "time", "net"] }
+
+[dev-dependencies]
+serde_json = "1"
+# Runs the built target/deploy/shadow.so in-process to measure compute units.
+litesvm = "0.10"
+solana-clock = "3"
+solana-message = "3"
