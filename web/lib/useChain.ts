@@ -11,10 +11,7 @@ import {
   fetchFeed,
   fetchOwnerComboPositions,
   fetchOwnerPositions,
-  fetchRound,
-  fetchRoundPositions,
   fetchRounds,
-  roundAddress,
   roundMatchedTotal,
   summarizeBook,
   usdcBalance,
@@ -87,23 +84,13 @@ export function useWalletStatus(): PollState<WalletStatus> & { connected: boolea
   };
 }
 
-export type RoundOnChain = { address: PublicKey; round: ChainRound | null; book: RoundBook | null };
-
-/** One round from chain plus its book (positions per side, house deposits). */
-export function useRoundOnChain(indexId: bigint | null, startTs: number | null): PollState<RoundOnChain> {
+/** The connected wallet's test USDC in base units; null when it has no token account yet. */
+export function useUsdcBalance(): PollState<bigint | null> {
   const { connection } = useConnection();
+  const { publicKey } = useWallet();
   const version = useChainVersion();
-  return usePoll(
-    indexId !== null && startTs !== null ? `round:${indexId}:${startTs}:${version}` : null,
-    async () => {
-      const address = roundAddress(indexId ?? 0n, startTs ?? 0);
-      const round = await fetchRound(connection, address);
-      if (round === null) return { address, round: null, book: null };
-      const positions = await fetchRoundPositions(connection, address);
-      return { address, round, book: summarizeBook(positions, houseWallet(), roundMatchedTotal(round)) };
-    },
-    CHAIN_POLL_MS,
-  );
+  const owner = publicKey?.toBase58() ?? null;
+  return usePoll(owner ? `usdc:${owner}:${version}` : null, () => usdcBalance(connection, new PublicKey(owner ?? "")), CHAIN_POLL_MS);
 }
 
 export type MyPosition = { position: ChainPosition; round: ChainRound | null };

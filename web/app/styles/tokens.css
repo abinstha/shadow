@@ -1,0 +1,61 @@
+/* Design tokens. Light is the default; [data-theme="dark"] switches every surface.
+   Font variables (--font-display, --font-ui, --font-addr) come from next/font in app/layout.tsx. */
+
+:root {
+  color-scheme: light;
+  --canvas: #f4f4f4;
+  --card: #ffffff;
+  --tile: #e9eaec;
+  --tile-h: #dcdee1;
+  --line: #e5e7eb;
+  --line-2: #d1d5db;
+  --guide: #e2e2e2;
+  --strong: #0b0c0e;
+  --text: #3c3e44;
+  --muted: #6b7280;
+  --ink: #1f1f20;
+  --ink-text: #ffffff;
+  --soft: #f3f4f6;
+  --back: #0f8a5f;
+  --back-bg: #e7f6ef;
+  --fade: #d9482b;
+  --fade-bg: #fdeee9;
+  --shadow: 0 1px 2px rgba(16, 17, 20, 0.04), 0 1px 1px rgba(16, 17, 20, 0.02);
+  --shadow-pop: 0 12px 32px rgba(16, 17, 20, 0.12);
+
+  --disp: var(--font-display), system-ui, sans-serif;
+  --ui: var(--font-ui), system-ui, sans-serif;
+  --addr: var(--font-addr), ui-monospace, monospace;
+  --disp-ws: 0.09em; /* Cal Sans ships a narrow space (0.16em vs Inter 0.28em): words run together without this */
+
+  /* motion: enter = --out, move = --move. micro 100ms, short 150ms, medium 200-250ms, cap 500ms */
+  --out: cubic-bezier(0.23, 1, 0.32, 1);
+  --move: cubic-bezier(0.77, 0, 0.175, 1);
+
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --canvas: #0e0e10;
+  --card: #17171a;
+  --tile: #26262b;
+  --tile-h: #303036;
+  --line: #26262b;
+  --line-2: #34343a;
+  --guide: #1f1f23;
+  --strong: #fafafa;
+  --text: #c9cacf;
+  --muted: #8e8f97;
+  --ink: #fafafa;
+  --ink-text: #111113;
+  --soft: #1f1f23;
+  --back: #35c98f;
+  --back-bg: rgba(53, 201, 143, 0.12);
+  --fade: #ff7a5c;
+  --fade-bg: rgba(255, 122, 92, 0.12);
+  --shadow: none;
+  --shadow-pop: 0 12px 32px rgba(0, 0, 0, 0.5);
+}

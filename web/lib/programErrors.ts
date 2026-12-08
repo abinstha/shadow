@@ -125,6 +125,10 @@ export function describeError(err: unknown): string {
     return "You rejected the transaction in your wallet.";
   }
   if (name === "WalletNotConnectedError") return "Connect a wallet first.";
+  // The blockhash is ~60-90 s old by the time a slow wallet approval comes back; the RPC refuses it before sending.
+  if (/blockhash not found/i.test(all)) {
+    return "The transaction expired while it waited for your wallet, so nothing was sent. Try again and approve it within a minute.";
+  }
   if (name === "TransactionExpiredBlockheightExceededError" || /block height exceeded/i.test(message)) {
     return "The transaction expired before it was confirmed. Check the explorer, then try again.";
   }

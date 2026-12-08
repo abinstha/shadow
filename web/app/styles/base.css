@@ -1,0 +1,54 @@
+/* Base elements and the few shared layout classes every page uses. Component styles live in CSS modules. */
+
+* { box-sizing: border-box; margin: 0; }
+body {
+  background: var(--canvas);
+  color: var(--text);
+  font: 400 15px/1.55 var(--ui);
+  -webkit-font-smoothing: antialiased;
+  font-synthesis-weight: none; /* Cal Sans has one weight: never fake a bold */
+}
+:root { interpolate-size: allow-keywords; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; padding: 0; }
+:focus-visible { outline: 2px solid var(--strong); outline-offset: 2px; }
+
+.n { font-variant-numeric: tabular-nums; }
+.addr { font: 400 12px var(--addr); }
+.up { color: var(--back); }
+.dn { color: var(--fade); }
+.muted { color: var(--muted); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* page frame: thin guide lines either side, like a ruled page */
+.frame {
+  max-width: 1200px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column; /* footer sits at the bottom on short pages */
+  margin: 0 auto;
+  padding: 0 12px;
+  border-left: 1px solid var(--guide);
+  border-right: 1px solid var(--guide);
+}
+
+.frame.wide { max-width: 1440px; } /* app shell: room for the combo terminal's middle column */
+.frame > main { flex: 1; min-width: 0; }
+
+/* sections are white cards on the canvas */
+.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-lg); box-shadow: var(--shadow); }
+.section { margin-top: 12px; padding: 56px 44px; scroll-margin-top: 12px; }
+.h2 { font: 400 44px/1.08 var(--disp); word-spacing: var(--disp-ws); letter-spacing: -0.02em; color: var(--strong); }
+.lead { font-size: 18px; color: var(--muted); max-width: 52ch; margin-top: 12px; }
+.lbl { font-size: 13px; font-weight: 500; color: var(--muted); }
+.kicker {
+  display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px;
+  border-radius: 99px; background: var(--card); border: 1px solid var(--line);
+  font-size: 13px; font-weight: 500; color: var(--strong); box-shadow: var(--shadow);
+}
+.kicker .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--back); }
+
+@media (max-width: 900px) {
+  .section { padding: 36px 20px; }
+  .h2 { font-size: 32px; }
+}

@@ -25,8 +25,8 @@ USER_KP="$KEYS/shadow-devnet-user.json"
 HOUSE_KP="$KEYS/shadow-devnet-house.json"
 KEEPER_KP="$KEYS/shadow-devnet-keeper.json"
 ADMIN_KP="$KEYS/shadow-devnet-deployer.json"
-MINT=12z29etHUW2K4evw8GtGB3Br352qQRF48SR33xzKLs7Q
-VAULT=8QfJEVypiLjqfiv4wfvnCZC5cmtoweoKCybxH3NnKQ51
+MINT=F1kWCeWjK4BHYokgFziwRVGZJMEj5twHg7XWWYc4Mj27
+VAULT=EhFTEbbFdMfKPjDfNRRgDH9qJ5zpZZfYwEZ5obHjfL3V
 OUT="$ROOT/target/e2e/$(date -u +%Y%m%dT%H%M%SZ)"
 mkdir -p "$OUT"
 

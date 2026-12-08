@@ -1,0 +1,29 @@
+/* Enters 250 ms from just below the bottom-right corner; leaves 150 ms. Hidden for real when off. */
+.toast {
+  position: fixed; right: 24px; bottom: 24px; z-index: 50;
+  display: flex; gap: 12px; align-items: flex-start; width: 340px; max-width: calc(100vw - 32px);
+  padding: 14px 14px 14px 16px; border-radius: var(--radius-md);
+  background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow-pop);
+  opacity: 0; transform: translateY(8px); visibility: hidden; pointer-events: none;
+  transition: opacity 0.15s var(--out), transform 0.15s var(--out), visibility 0s 0.15s;
+}
+.toast[data-open] {
+  opacity: 1; transform: none; visibility: visible; pointer-events: auto;
+  transition: opacity 0.25s var(--out), transform 0.25s var(--out);
+}
+.icon {
+  width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; flex: none;
+  background: var(--back-bg); color: var(--back);
+}
+.toast[data-tone="error"] .icon { background: var(--fade-bg); color: var(--fade); }
+.icon path { stroke-dasharray: 24; stroke-dashoffset: 24; transition: stroke-dashoffset 0s 0.15s; }
+.toast[data-open] .icon path { stroke-dashoffset: 0; transition: stroke-dashoffset 0.25s var(--out) 0.1s; }
+@keyframes swap { from { opacity: 0; transform: translateY(4px); } }
+.text { min-width: 0; animation: swap 0.2s var(--out); }
+.text b { display: block; color: var(--strong); font-weight: 600; }
+.text p { font-size: 13px; color: var(--muted); margin: 2px 0 6px; overflow-wrap: anywhere; }
+.text a { font-size: 13px; font-weight: 600; color: var(--strong); text-decoration: underline; text-underline-offset: 3px; }
+.close { margin-left: auto; width: 28px; height: 28px; border-radius: 8px; color: var(--muted); display: grid; place-items: center; flex: none; }
+@media (hover: hover) and (pointer: fine) {
+  .close:hover { background: var(--soft); color: var(--strong); }
+}

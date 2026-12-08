@@ -6,10 +6,10 @@ resolution = true
 skip-lint = false
 
 [programs.devnet]
-shadow = "7FKuKJfqQEKLg4zGBaj2XL4nfA62Y8pMfsTgZJjLHvuq"
+shadow = "AHKS65kr35WyjW81gFYxh1cPS3XacFvq2pUvHurkn9iS"
 
 [programs.localnet]
-shadow = "7FKuKJfqQEKLg4zGBaj2XL4nfA62Y8pMfsTgZJjLHvuq"
+shadow = "AHKS65kr35WyjW81gFYxh1cPS3XacFvq2pUvHurkn9iS"
 
 [provider]
 cluster = "devnet"
@@ -17,3 +17,5 @@ wallet = "~/.config/solana/shadow-devnet-deployer.json"
 
 [scripts]
 test = "cargo test -p shadow"
+
+[hooks]

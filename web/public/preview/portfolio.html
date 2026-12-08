@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shadow · Portfolio</title>
+<link rel="stylesheet" href="shadow.css">
+<style>
+.claimbar{display:flex;align-items:center;gap:16px;margin:16px 0 8px;padding:16px 20px;border-radius:var(--r-lg);border:1px solid rgba(61,220,151,.3);background:linear-gradient(90deg,var(--back-tint),transparent 70%)}
+.claimbar b{font:500 22px var(--num);letter-spacing:-.05em}
+.claimbar p{color:var(--text-2);font-size:14px}
+.claimbar .sp{flex:1}
+.tabs{display:flex;align-items:center;gap:12px;padding:28px 0 12px}
+.bets .row{grid-template-columns:1.6fr .7fr .7fr .7fr .8fr .8fr 1.1fr}
+.nm{display:flex;align-items:center;gap:12px}
+.nm b{display:block;font-weight:600}
+.nm small{font:400 11px var(--num);color:var(--text-3)}
+.status{justify-self:end;display:flex;align-items:center;gap:10px}
+.status .btn{height:32px}
+.empty{border:1px dashed var(--line-2);border-radius:var(--r-lg);padding:40px;text-align:center;margin-top:24px}
+.empty h3{font:600 20px var(--disp);letter-spacing:-.02em}
+.empty p{color:var(--text-2);margin:6px 0 16px}
+</style>
+</head>
+<body>
+<header id="hdr"></header>
+<main class="wrap">
+  <div class="phead"><div><div class="eyebrow">Portfolio</div><h1>Your bets.</h1></div></div>
+
+  <div class="stats" role="list">
+    <div role="listitem"><div class="lbl">Net result</div><b class="up">+$1.14</b></div>
+    <div role="listitem"><div class="lbl">In play</div><b>$25.00</b></div>
+    <div role="listitem"><div class="lbl">Won / lost</div><b>3 / 1</b></div>
+    <div role="listitem"><div class="lbl">Test USDC balance</div><b>1,000.00</b></div>
+  </div>
+
+  <div class="claimbar">
+    <div><div class="lbl">Ready to claim</div><b class="num up">$51.05</b></div>
+    <p>2 rounds settled. Claiming sends your payout back to this wallet.</p>
+    <span class="sp"></span>
+    <button class="btn back">Claim all</button>
+  </div>
+
+  <div class="tabs">
+    <div class="seg" role="group" aria-label="Show"><button aria-pressed="true">All</button><button aria-pressed="false">Live</button><button aria-pressed="false">To claim</button><button aria-pressed="false">Done</button></div>
+  </div>
+  <div class="rows bets" id="bets" role="table" aria-label="Bets"></div>
+
+  <div class="empty">
+    <h3>No bets yet</h3>
+    <p>Shown to a new wallet instead of the table. Grab test USDC, then Back or Fade a round.</p>
+    <a class="btn solid" href="home.html">Go to the arena</a>
+  </div>
+  <footer class="note">Preview. The two claimed rows are real bets from our end-to-end test; the others are illustrative.</footer>
+</main>
+<script src="data.js"></script>
+<script src="shadow.js"></script>
+<script>
+S.header("portfolio.html");
+const bets = [
+  ["Top 10", PRESETS["Top 10"], "fade", 25, 25, null, null, `<span class="live">LIVE</span><span class="num mute" data-cd="161">02:41</span>`],
+  ["Biggest longs", PRESETS["Biggest longs"], "back", 40, 40, 0.0042, 40.84, `<button class="btn back">Claim 40.84</button>`],
+  ["Biggest shorts", PRESETS["Biggest shorts"], "fade", 10, 5, -0.0086, 10.21, `<button class="btn back">Claim 10.21</button>`],
+  ["Top 10", PRESETS["Top 10"], "fade", 20, 20, -0.0051, 20.51, `<span class="pill">Claimed ✓</span>`],
+  ["Custom combo", [1, 4, 7, 10, 13], "back", 30, 30, -0.0028, 29.58, `<span class="pill">Claimed ✓</span>`],
+  ["Top 5", PRESETS["Top 5"], "back", 15, 0, null, 15, `<span class="pill">Refunded · no match</span>`],
+];
+document.getElementById("bets").innerHTML =
+  `<div class="row head" role="row"><span>Round</span><span>Side</span><span class="r">Stake</span><span class="r">Matched</span><span class="r">Move</span><span class="r">Payout</span><span class="r">Status</span></div>` +
+  bets.map(([n, slots, side, stake, m, mv, pay, st]) => `<div class="row" role="row">
+    <a class="nm" href="combo.html">${S.avs(slots, 3)}<span><b>${n}</b><small>${slots.length} traders · 5 min</small></span></a>
+    <span><span class="pill ${side}">${side === "back" ? "Back ▲" : "Fade ▼"}</span></span>
+    <span class="num r">${stake.toFixed(2)}</span>
+    <span class="num r">${m.toFixed(2)}</span>
+    <span class="num r ${mv == null ? "mute" : S.cls(mv)}">${mv == null ? "—" : (mv > 0 ? "+" : "−") + Math.abs(mv * 100).toFixed(2) + "%"}</span>
+    <span class="num r ${pay == null ? "mute" : pay > stake ? "up" : pay < stake ? "dn" : ""}">${pay == null ? "—" : pay.toFixed(2)}</span>
+    <span class="status">${st}</span></div>`).join("");
+S.tick();
+</script>
+</body>
+</html>

@@ -5,7 +5,7 @@
 - **Next.js frontend** for Shadow: **Fade the whales.** Back or fade groups (**combos**) of top Phoenix traders.
 - Stack: Next.js 16.4.6 (App Router, TypeScript), pnpm 11, `@solana/wallet-adapter-react` 0.15.40, lightweight-charts 5.3.0, **`@anchor-lang/core` 1.2.2** (npm `version` checked Dec 5: 1.2.2 is the latest 1.x).
 - **Reads:** the read API (`crates/api`) for index values, history, rounds, members, the combo universe stats and combo replays. Devnet RPC for the Feed, round accounts, positions and balances.
-- **Writes:** the on-chain program on **devnet** (`7FKuKJfqQEKLg4zGBaj2XL4nfA62Y8pMfsTgZJjLHvuq`): `faucet`, `deposit`, `claim`; combos: `open_combo_round` + `deposit_combo` (one transaction), `deposit_combo`, `claim_combo`.
+- **Writes:** the on-chain program on **devnet** (`AHKS65kr35WyjW81gFYxh1cPS3XacFvq2pUvHurkn9iS`): `faucet`, `deposit`, `claim`; combos: `open_combo_round` + `deposit_combo` (one transaction), `deposit_combo`, `claim_combo`.
 
 ## Pages
 

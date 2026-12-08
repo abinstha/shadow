@@ -1,0 +1,49 @@
+/* Motion shared by every screen. Rules: animate only what communicates (state, feedback, liveness),
+   transform/opacity only, hover only with a fine pointer, and no movement under reduced motion. */
+
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+
+/* first-load rise: plays once, staggered with --d */
+@media (prefers-reduced-motion: no-preference) {
+  .rise { animation: rise 0.25s var(--out) both; animation-delay: var(--d, 0ms); }
+}
+
+/* CTA label swap: key the label span, e.g. <span key={label} className="beat"> */
+@keyframes beat { from { opacity: 0; filter: blur(2px); } }
+.beat { animation: beat 0.15s var(--out); }
+
+/* chart enter, once */
+@keyframes reveal { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@media (prefers-reduced-motion: no-preference) {
+  .reveal { animation: reveal 0.5s var(--out) backwards; }
+}
+
+/* chevrons inside links and buttons nudge on hover */
+.chev { width: 14px; height: 14px; flex: none; }
+@media (hover: hover) and (pointer: fine) {
+  .chev { transition: transform 0.15s var(--out); }
+  a:hover > .chev, button:hover > .chev { transform: translateX(2px); }
+}
+
+/* theme switch: page crossfade without per-element colour transitions fighting it */
+.theming *, .theming *::before, .theming *::after { transition: none !important; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.25s; animation-timing-function: var(--move); }
+
+/* reduced motion: no movement; colour/opacity changes and a slow spinner stay */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition-property: opacity, color, background-color, border-color, visibility !important; }
+  .spin { animation: spin 1.4s linear infinite !important; }
+}
+
+/* spinner for pending transactions (global so reduced motion can slow it) */
+.spin { display: inline-block; width: 14px; height: 14px; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; animation: spin 0.7s linear infinite; }
+
+/* loading placeholders: grey shapes of the content that breathe slowly (still under reduced motion),
+   and real content fades in over them. Components: components/ui/Skeleton.tsx */
+@keyframes breathe { 50% { opacity: 0.45; } }
+@keyframes fade { from { opacity: 0; } }
+.sk { display: block; flex: none; max-width: 100%; height: 12px; border-radius: 6px; background: var(--tile); animation: breathe 1.4s ease-in-out infinite; }
+.sk-row { display: flex; align-items: center; gap: 12px; }
+.sk-row > :last-child { margin-left: auto; }
+.fade { animation: fade 0.3s var(--out) both; }

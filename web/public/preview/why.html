@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shadow · Why it's fair</title>
+<link rel="stylesheet" href="shadow.css">
+<style>
+.lead{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;padding:48px 0 32px;align-items:end}
+.lead h1{font:700 60px/.95 var(--disp);letter-spacing:-.05em;margin-top:12px}
+.lead p{color:var(--text-2);font-size:17px}
+.lead .claim{border-left:2px solid var(--back);padding-left:20px}
+.lead .claim b{display:block;font:500 40px var(--num);letter-spacing:-.07em;color:var(--back)}
+.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden}
+.rule{background:var(--s1);padding:22px;display:grid;gap:10px;align-content:start}
+.rule .atk{font:500 10px var(--num);color:var(--fade);text-transform:uppercase;letter-spacing:.06em}
+.rule h3{font:600 19px var(--disp);letter-spacing:-.02em}
+.rule p{color:var(--text-2);font-size:14px}
+.rule code{font:400 11px var(--num);color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:var(--r-sm);padding:6px 8px;display:block}
+.two{display:grid;grid-template-columns:1.6fr 1fr;gap:24px;margin-top:24px;align-items:start}
+.legend{display:flex;gap:16px;font-size:13px;color:var(--text-2);margin-left:auto}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:10px;height:10px;border-radius:3px}
+svg.bars{display:block;width:100%;height:300px}
+.cap{font-size:12px;color:var(--text-3);margin-top:10px}
+.real .row{grid-template-columns:1.3fr 1fr 1fr}
+.trust{margin:24px 0;padding:20px 22px;border-radius:var(--r-lg);border:1px solid var(--line-2);display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start}
+.trust b{font:500 10px var(--num);color:var(--text-3);text-transform:uppercase;letter-spacing:.06em;padding-top:3px}
+.trust p{color:var(--text-2)}
+.trust p strong{color:var(--text);font-weight:600}
+</style>
+</head>
+<body>
+<header id="hdr"></header>
+<main class="wrap">
+  <section class="lead">
+    <div><div class="eyebrow">Why it's fair</div><h1>A trader can't steer their own bet.</h1></div>
+    <div>
+      <p>Anyone can see a whale's positions on-chain, including the whale. So every rule below is enforced by the program, and we attacked it with a simulator before shipping.</p>
+      <div class="claim" style="margin-top:20px"><b class="num">≈ 0.00%</b><span class="mute">best attack edge on Shadow, across every market we simulated</span></div>
+    </div>
+  </section>
+
+  <div class="rules">
+    <div class="rule"><span class="atk">Attack · front-running</span><h3>Two-step lag</h3><p>A position counts only two minutes after it's seen. Nobody can open a trade and bet on it in the same breath.</p><code>weights seen at step k apply from k+2</code></div>
+    <div class="rule"><span class="atk">Attack · price spike</span><h3>5% step clip</h3><p>Each one-minute move counts at most ±5%. In 90 days of real data no minute moved more than 3%.</p><code>ρ = clamp(P_next / P_now − 1, −5%, +5%)</code></div>
+    <div class="rule"><span class="atk">Attack · riding the cap</span><h3>Leverage taper</h3><p>Leverage shrinks as the round's return grows, so a round can never move past ±20% and the payout cap is never hit.</p><code>Σ|w| ≤ min(2×, (0.20 − |r|) / (0.05 × (1 + r)))</code></div>
+    <div class="rule"><span class="atk">Attack · wash trading</span><h3>Profit and loss ignored</h3><p>The combo reads only position sizes and multiplies them by oracle prices. Losing money on purpose moves nothing.</p><code>I_next = I × (1 + Σ w × ρ)</code></div>
+    <div class="rule"><span class="atk">Attack · swapping members</span><h3>Frozen at the start</h3><p>Members and deposits lock when the round starts. Nobody joins after seeing the move.</p><code>deposit allowed only before start_ts</code></div>
+    <div class="rule"><span class="atk">Attack · one whale</span><h3>Five different owners</h3><p>Every combo needs at least 5 traders with different owners, so one wallet is at most a fifth of it.</p><code>members: 5..=10, one account per owner</code></div>
+  </div>
+
+  <div class="two">
+    <section class="panel" aria-labelledby="ch-t">
+      <div class="ph"><h2 id="ch-t">The clamp attack, measured</h2>
+        <div class="legend"><span><i style="background:var(--fade)"></i>Naive</span><span><i style="background:#80868f"></i>Freeze at cap</span><span><i style="background:var(--back)"></i>Shadow</span></div></div>
+      <div class="pbody">
+        <svg class="bars" id="bars" viewBox="0 0 640 300" role="img" aria-label="Attack edge by design and market. Naive: 0.76, 5.15, 15.64, 10.22 percent. Freeze: 0.20, 0.53, 0.99, 2.46. Shadow: 0.00 in every market."></svg>
+        <p class="cap">Expected Fade payout above fair, in % of stake, for the best zero-skill attack. Monte Carlo, one standard error under 0.2%. Source: simulator/out_fee0.txt.</p>
+      </div>
+    </section>
+    <section aria-label="Real data">
+      <div class="rows real" role="table">
+        <div class="row head" role="row"><span>Real data, 267 asset-days</span><span class="r">All days</span><span class="r">Wildest days</span></div>
+        <div class="row" role="row"><span>Naive</span><span class="num r dn">+0.13%</span><span class="num r dn">+0.65%</span></div>
+        <div class="row" role="row"><span>Freeze at cap</span><span class="num r">−0.09%</span><span class="num r">+0.50%</span></div>
+        <div class="row" role="row"><span><b>Shadow</b></span><span class="num r up">+0.00%</span><span class="num r up">+0.00%</span></div>
+      </div>
+      <div class="rows real" role="table" style="margin-top:16px">
+        <div class="row head" role="row"><span>90 days of 1-min candles</span><span class="r">Biggest minute</span><span class="r">Daily vol</span></div>
+        <div class="row" role="row"><span>SOL</span><span class="num r">2.25%</span><span class="num r">3.13%</span></div>
+        <div class="row" role="row"><span>BTC</span><span class="num r">1.50%</span><span class="num r">1.96%</span></div>
+        <div class="row" role="row"><span>ETH</span><span class="num r">2.24%</span><span class="num r">2.56%</span></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="trust"><b>Disclosed</b><p><strong>The keeper is trusted for inputs.</strong> It posts trader weights and prices every minute; the program enforces the lag, clip, leverage limit and a 120-second price age. Next step: read Phoenix accounts and verify Pyth prices on-chain.</p></div>
+  <footer class="note">Numbers from simulator/sim.rs output files.</footer>
+</main>
+<script src="data.js"></script>
+<script src="shadow.js"></script>
+<script>
+S.header("why.html");
+const sc = ["5% daily vol", "8% daily vol", "12% daily vol", "8% vol + 6% jump"];
+const v = { A: [0.76, 5.15, 15.64, 10.22], F: [0.2, 0.53, 0.99, 2.46], I: [0, 0, 0, 0] };
+const col = { A: "#ff6b5a", F: "#80868f", I: "#3ddc97" };
+const H = 250, T = 10, max = 16, y = n => T + H - (n / max) * H, gw = 640 / 4, bw = 26;
+let g = [0, 4, 8, 12, 16].map(t => `<line x1="34" x2="640" y1="${y(t)}" y2="${y(t)}" stroke="rgba(255,255,255,.07)"/><text x="28" y="${y(t) + 3}" fill="#80868f" font-size="9" text-anchor="end">${t}%</text>`).join("");
+sc.forEach((s, i) => {
+  const cx = 34 + (gw - 6) * i + (gw - 6) / 2;
+  ["A", "F", "I"].forEach((d, j) => {
+    const x = cx + (j - 1.5) * (bw + 4), n = v[d][i], h = Math.max(2, (n / max) * H);
+    g += `<rect x="${x}" y="${T + H - h}" width="${bw}" height="${h}" rx="3" fill="${col[d]}"/>`;
+    g += `<text x="${x + bw / 2}" y="${T + H - h - 6}" fill="${d === "I" ? "#3ddc97" : "#a3a9b1"}" font-size="9" text-anchor="middle">${n.toFixed(2)}</text>`;
+  });
+  g += `<text x="${cx}" y="${T + H + 22}" fill="#a3a9b1" font-size="10" text-anchor="middle" font-family="Hanken Grotesk">${s}</text>`;
+});
+document.getElementById("bars").innerHTML = g;
+</script>
+</body>
+</html>

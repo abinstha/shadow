@@ -1,0 +1,11 @@
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: 48px; align-items: center; padding: 64px 48px; margin-top: 4px; }
+.hero h1 { font: 400 64px/1.04 var(--disp); word-spacing: var(--disp-ws); letter-spacing: -0.025em; color: var(--strong); margin-top: 20px; text-wrap: balance; }
+.hero .lead { font-size: 18px; max-width: 40ch; margin-top: 16px; }
+.ctas { display: flex; align-items: center; gap: 20px; margin-top: 28px; flex-wrap: wrap; }
+.link { font-size: 15px; font-weight: 500; color: var(--strong); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--line-2); }
+@media (hover: hover) and (pointer: fine) { .link:hover { text-decoration-color: var(--strong); } }
+
+@media (max-width: 900px) {
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 36px; padding: 36px 20px; }
+  .hero h1 { font-size: 44px; }
+}

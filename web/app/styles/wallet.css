@@ -1,0 +1,46 @@
+/* Wallet adapter modal and buttons, on our tokens. Loaded after the adapter's own stylesheet. */
+.wallet-adapter-modal-wrapper {
+  background: var(--card); color: var(--text); border: 1px solid var(--line-2); border-radius: 14px;
+  box-shadow: var(--shadow-pop); font-family: var(--ui); max-width: 400px; width: calc(100vw - 32px);
+  padding: 28px 20px 20px;
+}
+.wallet-adapter-modal-wrapper .wallet-adapter-modal-title {
+  font: 400 20px/1.2 var(--disp); word-spacing: var(--disp-ws); letter-spacing: -0.01em; color: var(--strong);
+  margin: 0 0 16px; padding: 0 28px 0 0; text-align: left;
+}
+.wallet-adapter-modal-wrapper .wallet-adapter-modal-button-close {
+  top: 14px; right: 14px; width: 32px; height: 32px; border-radius: 8px; background: transparent;
+  color: var(--muted); display: grid; place-items: center; transition: background-color 0.1s var(--out), color 0.1s var(--out);
+}
+.wallet-adapter-modal-wrapper .wallet-adapter-modal-button-close svg { fill: currentColor; }
+.wallet-adapter-modal-wrapper .wallet-adapter-modal-list { margin: 0; }
+.wallet-adapter-modal-wrapper .wallet-adapter-modal-list li:not(:last-child) { margin-bottom: 6px; }
+.wallet-adapter-modal-wrapper .wallet-adapter-modal-list .wallet-adapter-button {
+  height: 48px; padding: 0 14px; border: 1px solid var(--line-2); border-radius: var(--radius-sm);
+  background: var(--card); color: var(--strong); font: 500 14px var(--ui);
+  transition: background-color 0.1s var(--out), border-color 0.1s var(--out), transform 0.1s var(--out);
+}
+.wallet-adapter-modal-wrapper .wallet-adapter-modal-list .wallet-adapter-button:active { transform: scale(0.98); transition-duration: 50ms; }
+.wallet-adapter-modal-wrapper .wallet-adapter-modal-list .wallet-adapter-button-end-icon,
+.wallet-adapter-modal-wrapper .wallet-adapter-modal-list .wallet-adapter-button-start-icon { width: 24px; height: 24px; }
+.wallet-adapter-modal-wrapper .wallet-adapter-modal-list .wallet-adapter-button-start-icon img { width: 24px; height: 24px; }
+.wallet-adapter-modal-wrapper .wallet-adapter-modal-list li span { font-size: 12px; font-weight: 500; color: var(--muted); }
+.wallet-adapter-modal-wrapper .wallet-adapter-modal-list-more {
+  color: var(--muted); font: 500 14px var(--ui); background: transparent; border-radius: 8px; padding: 8px 12px; margin: 8px auto 0;
+}
+.wallet-adapter-modal-wrapper .wallet-adapter-modal-middle { margin: 0 0 8px; }
+.wallet-adapter-modal-wrapper .wallet-adapter-modal-middle-button {
+  background: var(--ink); color: var(--ink-text); border-radius: var(--radius-sm); font: 600 14px var(--ui);
+}
+.wallet-adapter-modal-wrapper .wallet-adapter-modal-subtitle { font-size: 14px; color: var(--muted); text-align: left; }
+.wallet-adapter-modal-wrapper :focus-visible { outline: 2px solid var(--strong); outline-offset: 2px; }
+.wallet-adapter-modal-overlay { background: rgba(10, 10, 12, 0.5); }
+.wallet-adapter-modal-fade-in { animation-duration: 0.2s; animation-timing-function: var(--out); }
+.wallet-adapter-button { font-family: var(--ui); }
+.wallet-adapter-button[disabled] { opacity: 0.45; cursor: not-allowed; }
+
+@media (hover: hover) and (pointer: fine) {
+  .wallet-adapter-modal-wrapper .wallet-adapter-modal-button-close:hover { background: var(--soft); color: var(--strong); }
+  .wallet-adapter-modal-wrapper .wallet-adapter-modal-list .wallet-adapter-button:hover { background: var(--soft); border-color: var(--strong); }
+  .wallet-adapter-modal-wrapper .wallet-adapter-modal-list-more:hover { background: var(--soft); color: var(--strong); }
+}

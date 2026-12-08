@@ -1,0 +1,34 @@
+.seg { position: relative; isolation: isolate; display: grid; }
+.thumb {
+  position: absolute; left: 0; top: 0; z-index: -1; pointer-events: none; opacity: 0;
+  transition: transform 0.2s var(--move);
+}
+.seg button {
+  font-variant-numeric: tabular-nums;
+  transition: color 0.15s var(--out), border-color 0.15s var(--out), transform 0.1s var(--out);
+}
+.seg button:active { transform: scale(0.97); transition-duration: 50ms; }
+
+/* pill: grey track, white pill */
+.pill { gap: 2px; padding: 3px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--soft); }
+.pill .thumb { border-radius: 7px; background: var(--card); box-shadow: var(--shadow); }
+:global([data-theme="dark"]) .pill .thumb { background: var(--tile); }
+.pill button { height: 34px; padding: 0 12px; border-radius: 7px; font-size: 14px; font-weight: 500; color: var(--muted); }
+.pill button[aria-pressed="true"] { color: var(--strong); }
+
+/* tile: outlined tiles, dark selected tile */
+.tile { gap: 6px; }
+.tile .thumb { border-radius: var(--radius-sm); background: var(--ink); }
+.tile button {
+  height: 52px; border-radius: var(--radius-sm); border: 1px solid var(--line-2);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+  font-size: 14px; font-weight: 600; color: var(--strong);
+}
+.tile button small { font-size: 11px; font-weight: 500; color: var(--muted); }
+.tile button[aria-pressed="true"] { border-color: var(--ink); color: var(--ink-text); }
+.tile button[aria-pressed="true"] small { color: inherit; opacity: 0.75; }
+
+@media (hover: hover) and (pointer: fine) {
+  .tile button:hover { border-color: var(--strong); }
+  .pill button:hover { color: var(--strong); }
+}

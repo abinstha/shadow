@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shadow · Top 10 round</title>
+<link rel="stylesheet" href="shadow.css">
+<style>
+.crumb{padding:28px 0 0;font-size:13px;color:var(--text-3)}
+.crumb a:hover{color:var(--text)}
+.top{display:flex;align-items:center;gap:16px;padding:10px 0 24px}
+.top h1{font:700 44px/1 var(--disp);letter-spacing:-.05em}
+.top .meta{display:flex;gap:10px;align-items:center;font:400 12px var(--num);color:var(--text-2)}
+.grid{display:grid;grid-template-columns:1fr 340px;gap:24px;align-items:start}
+.chartp .pbody{padding:20px}
+.headline{display:flex;align-items:flex-end;gap:16px}
+.headline b{font:500 52px/1 var(--num);letter-spacing:-.07em;color:var(--fade)}
+.headline p{font-size:14px;color:var(--text-2);padding-bottom:6px}
+.headline p strong{color:var(--fade);font-weight:600}
+svg.big{display:block;width:100%;height:280px;margin-top:16px}
+.axis{display:flex;justify-content:space-between;font:400 10px var(--num);color:var(--text-3);padding:0 2px}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
+.strip div{padding:14px 20px;border-left:1px solid var(--line)}
+.strip div:first-child{border-left:0}
+.strip b{display:block;font:500 17px var(--num);letter-spacing:-.04em}
+.right{display:grid;gap:16px}
+.pos .pbody{display:grid;gap:4px}
+.pos .bigp{display:flex;align-items:baseline;justify-content:space-between;margin:4px 0 8px}
+.pos .bigp b{font:500 30px var(--num);letter-spacing:-.06em}
+.pos .bigp span{font:500 13px var(--num)}
+.claim{margin-top:12px;height:44px;width:100%;border-radius:var(--r-md);border:1px dashed var(--line-2);color:var(--text-3);font-size:13px}
+.share{display:flex;gap:8px;margin-top:4px}
+.share input{flex:1;min-width:0;height:36px;border-radius:var(--r-sm);border:1px solid var(--line-2);background:var(--bg);color:var(--text-2);font:400 11px var(--num);padding:0 10px}
+.members .row{grid-template-columns:1.4fr .8fr 1fr 1fr 1fr auto}
+.ext{font-size:13px;color:var(--text-2);white-space:nowrap}
+.ext:hover{color:var(--text)}
+</style>
+</head>
+<body>
+<header id="hdr"></header>
+<main class="wrap">
+  <div class="crumb"><a href="home.html">Arena</a> / Top 10</div>
+  <div class="top">
+    <h1>Top 10</h1>
+    <span class="live">LIVE</span>
+    <span class="meta"><span>17:40 → 17:45</span>·<span>5 min</span>·<span>opened by keeper</span></span>
+    <span class="sp"></span>
+    <a class="btn ghost" href="#">Round account ↗</a>
+  </div>
+
+  <div class="grid">
+    <section class="panel chartp" aria-label="Combo value">
+      <div class="pbody">
+        <div class="headline"><b class="num">−0.51%</b><p>since 17:40 · <strong>Fade is winning</strong><br>If it ended now: Fade +2.6%, Back −2.6%</p></div>
+        <svg class="big" viewBox="0 0 800 280" preserveAspectRatio="none" role="img" aria-label="Combo value steps: 1.0000, 0.9981, 0.9962, 0.9949; 2 steps left">
+          <defs><linearGradient id="dn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff6b5a" stop-opacity=".25"/><stop offset="1" stop-color="#ff6b5a" stop-opacity="0"/></linearGradient></defs>
+          <rect x="0" y="0" width="800" height="110" fill="rgba(61,220,151,.035)"/>
+          <rect x="0" y="110" width="800" height="170" fill="rgba(255,107,90,.035)"/>
+          <text x="10" y="22" fill="#3ddc97" font-size="10" opacity=".8">BACK WINS ABOVE</text>
+          <text x="10" y="268" fill="#ff6b5a" font-size="10" opacity=".8">FADE WINS BELOW</text>
+          <line x1="0" y1="110" x2="800" y2="110" stroke="rgba(255,255,255,.22)" stroke-dasharray="3 4"/>
+          <text x="794" y="102" fill="#80868f" font-size="10" text-anchor="end">1.0000</text>
+          <rect x="480" y="0" width="320" height="280" fill="rgba(255,255,255,.02)"/>
+          <path d="M0 110 H160 V146 H320 V182 H480 V206" fill="none" stroke="#ff6b5a" stroke-width="2.5"/>
+          <path d="M0 110 H160 V146 H320 V182 H480 V206 L480 110 Z" fill="url(#dn)"/>
+          <g fill="#ff6b5a"><circle cx="160" cy="146" r="3"/><circle cx="320" cy="182" r="3"/><circle cx="480" cy="206" r="5"/></g>
+          <circle cx="480" cy="206" r="12" fill="#ff6b5a" opacity=".18"/>
+          <text x="488" y="226" fill="#ff6b5a" font-size="11">0.9949</text>
+          <text x="640" y="150" fill="#80868f" font-size="11" text-anchor="middle">2 steps left</text>
+        </svg>
+        <div class="axis"><span>17:40</span><span>17:41</span><span>17:42</span><span>17:43 · now</span><span>17:44</span><span>17:45</span></div>
+      </div>
+      <div class="strip">
+        <div><div class="lbl">Start</div><b>1.0000</b></div>
+        <div><div class="lbl">Now</div><b class="dn">0.9949</b></div>
+        <div><div class="lbl">Step</div><b>3 / 5</b></div>
+        <div><div class="lbl">Ends in</div><b data-cd="161">02:41</b></div>
+      </div>
+    </section>
+
+    <div class="right">
+      <section class="panel pos" aria-labelledby="pos-t">
+        <div class="ph"><h2 id="pos-t">Your position</h2><span class="sp"></span><span class="pill fade">Fade ▼</span></div>
+        <div class="pbody">
+          <div class="lbl">If it ended now</div>
+          <div class="bigp"><b class="num">25.64</b><span class="up">+0.64 USDC</span></div>
+          <div class="kv">Stake <b>25.00</b></div>
+          <div class="kv">Matched <b>25.00</b></div>
+          <div class="kv">Best case <b>50.00</b></div>
+          <button class="claim" disabled>Claim opens when the round settles</button>
+        </div>
+      </section>
+      <section class="panel" aria-labelledby="book-t">
+        <div class="ph"><h2 id="book-t">Book</h2><span class="sp"></span><span class="mono num" style="font-size:11px;color:var(--text-3)">2 wallets</span></div>
+        <div class="pbody">
+          <div class="split" style="height:8px"><i style="flex:150"></i><i style="flex:200"></i></div>
+          <div class="splitlbl"><span>Back $150</span><span>Fade $200</span></div>
+          <div class="kv" style="margin-top:10px">Matched <b>$150</b></div>
+          <div class="kv">House matched <b>$125</b></div>
+          <div class="kv">Refunded after start <b>$50 Fade</b></div>
+        </div>
+      </section>
+      <section class="panel" aria-label="Share">
+        <div class="pbody"><div class="lbl">Share this round</div>
+          <div class="share"><input readonly value="shadow.app/combo/GKeE…d6MB" aria-label="Round link"><button class="btn ghost">Copy</button></div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="sec"><h2>Members</h2><span>Frozen when the round opened · weights are current</span></div>
+  <div class="rows members" id="members" role="table" aria-label="Members"></div>
+  <footer class="note">Preview with a snapshot of real trader data. Round values and your position are illustrative.</footer>
+</main>
+<script src="data.js"></script>
+<script src="shadow.js"></script>
+<script>
+S.header("", true);
+document.getElementById("members").innerHTML =
+  `<div class="row head" role="row"><span>Trader</span><span class="r">Equity</span><span>SOL</span><span>BTC</span><span>ETH</span><span></span></div>` +
+  PRESETS["Top 10"].map(s => { const r = U[s]; return `<div class="row" role="row">
+    <a class="who" href="trader.html"><i style="background:${S.av(r.pk)}"></i><span><b>${S.short(r.pk)}</b><small>#${s + 1}</small></span></a>
+    <span class="num r">${S.usd(r.eq)}</span>${["SOL", "BTC", "ETH"].map((a, i) => S.bar(a, r.w[i])).join("")}
+    <a class="ext" href="#">Phoenix ↗</a></div>`; }).join("");
+S.tick();
+</script>
+</body>
+</html>

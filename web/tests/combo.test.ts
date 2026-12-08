@@ -28,7 +28,7 @@ import {
 import { SHADOW_ERROR_TEXT } from "../lib/programErrors";
 import { comboPositionPda, comboRoundPda, configPda, feedPda, mintPda, vaultPda } from "../lib/solana";
 
-const PROGRAM = "7FKuKJfqQEKLg4zGBaj2XL4nfA62Y8pMfsTgZJjLHvuq";
+const PROGRAM = "AHKS65kr35WyjW81gFYxh1cPS3XacFvq2pUvHurkn9iS";
 const pid = new PublicKey(PROGRAM);
 const USER = new PublicKey("7UiB7CGWmivtjkns8TAwWnTZiERLbGNxBeCkBDdqtbKt");
 const offline = new Connection("http://127.0.0.1:1");

@@ -9,7 +9,7 @@
 
 ## Program id
 
-- **Devnet:** `7FKuKJfqQEKLg4zGBaj2XL4nfA62Y8pMfsTgZJjLHvuq` in `declare_id!` and `Anchor.toml`.
+- **Devnet:** `AHKS65kr35WyjW81gFYxh1cPS3XacFvq2pUvHurkn9iS` in `declare_id!` and `Anchor.toml`.
 - Program keypair: `target/deploy/shadow-keypair.json` (git-ignored, local only).
 
 ## Accounts (PDAs)

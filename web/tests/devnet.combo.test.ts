@@ -54,7 +54,7 @@ describe.runIf(enabled)("devnet combo client (real signatures)", () => {
   let ctx: Ctx;
 
   beforeAll(() => {
-    vi.stubEnv("NEXT_PUBLIC_PROGRAM_ID", "7FKuKJfqQEKLg4zGBaj2XL4nfA62Y8pMfsTgZJjLHvuq");
+    vi.stubEnv("NEXT_PUBLIC_PROGRAM_ID", "AHKS65kr35WyjW81gFYxh1cPS3XacFvq2pUvHurkn9iS");
     ctx = { connection: new Connection(RPC, "confirmed"), wallet: keypairWallet(loadKeypair(keypairPath ?? "")) };
     console.log(`wallet ${ctx.wallet.publicKey.toBase58()} on ${RPC}`);
   });

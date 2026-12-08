@@ -5,7 +5,7 @@
  * IDL can be found at `target/idl/shadow.json`.
  */
 export type Shadow = {
-  "address": "7FKuKJfqQEKLg4zGBaj2XL4nfA62Y8pMfsTgZJjLHvuq",
+  "address": "AHKS65kr35WyjW81gFYxh1cPS3XacFvq2pUvHurkn9iS",
   "metadata": {
     "name": "shadow",
     "version": "0.1.0",

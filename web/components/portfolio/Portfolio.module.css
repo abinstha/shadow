@@ -1,0 +1,86 @@
+.wrap { max-width: 960px; margin: 0 auto; padding: 40px 12px 56px; min-width: 0; }
+.label { font-size: 14px; font-weight: 500; color: var(--muted); }
+.h1 { font: 400 32px/1.15 var(--disp); word-spacing: var(--disp-ws); color: var(--strong); margin-top: 2px; }
+.alert { margin-top: 12px; padding: 10px 14px; border-radius: var(--radius-sm); background: var(--fade-bg); color: var(--fade); font-size: 13px; overflow-wrap: anywhere; }
+
+/* four numbers */
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 24px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); overflow: hidden; }
+.stats > div { padding: 16px 18px; display: grid; gap: 4px; align-content: start; min-width: 0; }
+.stats > div + div { border-left: 1px solid var(--line); }
+.stats span { font-size: 13px; color: var(--muted); }
+.stats b { font: 600 22px/1.2 var(--ui); letter-spacing: -0.01em; color: var(--strong); }
+.stats b.up { color: var(--back); }
+.stats b.dn { color: var(--fade); }
+.stats small { font-size: 12px; color: var(--muted); min-height: 16px; }
+.claimBox[data-on] { background: color-mix(in srgb, var(--back) 7%, var(--card)); }
+.all { justify-self: start; height: 32px; padding: 0 14px; margin-top: 4px; border-radius: 9px; font-size: 13px; }
+
+/* Cal.com bookings tabs */
+.tabs { display: flex; gap: 2px; margin-top: 28px; border-bottom: 1px solid var(--line); }
+.tabs [role="tab"] {
+  height: 40px; padding: 0 10px; display: inline-flex; align-items: center; gap: 6px; margin-bottom: -1px;
+  font-weight: 500; color: var(--muted); border-bottom: 2px solid transparent;
+  transition: color 0.15s var(--out), border-color 0.15s var(--out);
+}
+.tabs [role="tab"][aria-selected="true"] { color: var(--strong); border-bottom-color: var(--strong); }
+.tabs [role="tab"]:focus-visible { outline: 2px solid var(--strong); outline-offset: -2px; border-radius: 6px; }
+.ct { min-width: 18px; height: 18px; padding: 0 5px; border-radius: 99px; background: var(--soft); font-size: 11px; font-weight: 600; color: var(--strong); display: inline-grid; place-items: center; }
+
+.list { margin-top: 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); overflow: hidden; }
+.row { display: grid; grid-template-columns: 92px minmax(0, 1fr) 120px 140px 96px; gap: 18px; align-items: center; padding: 14px 18px; border-top: 1px solid var(--line); transition: background-color 0.12s var(--out); }
+.row:first-child { border-top: 0; }
+.skel { height: 69px; padding: 0 18px; border-top: 1px solid var(--line); }
+.skel:first-child { border-top: 0; }
+.none { padding: 22px 18px; color: var(--muted); }
+.when b { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: var(--strong); }
+.when span { font-size: 12px; color: var(--muted); }
+.dot { width: 6px; height: 6px; border-radius: 50%; background: var(--back); flex: none; animation: breathe 1.6s ease-in-out infinite; }
+.what { min-width: 0; }
+.what a, .what b { display: block; font-weight: 600; color: var(--strong); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.what > span { display: flex; align-items: center; gap: 6px; margin-top: 3px; font-size: 12px; color: var(--muted); }
+.side { height: 20px; padding: 0 7px; border-radius: 6px; display: inline-flex; align-items: center; font-size: 12px; font-weight: 600; }
+.back { color: var(--back); background: var(--back-bg); }
+.fade { color: var(--fade); background: var(--fade-bg); }
+.money span { display: block; font-size: 12px; color: var(--muted); }
+.money b { font-weight: 600; color: var(--strong); }
+.money b:global(.up) { color: var(--back); }
+.money b:global(.dn) { color: var(--fade); }
+.money b:global(.muted) { color: var(--muted); }
+.act { justify-self: end; font-size: 13px; }
+.view {
+  height: 34px; padding: 0 14px; border-radius: 9px; display: inline-flex; align-items: center; font-weight: 600; font-size: 13px;
+  color: var(--strong); border: 1px solid var(--line-2); transition: background-color 0.15s var(--out), transform 0.1s var(--out);
+}
+.view:active { transform: scale(0.97); transition-duration: 50ms; }
+.view:focus-visible, .what a:focus-visible { outline: 2px solid var(--strong); outline-offset: 2px; border-radius: 6px; }
+.claim { height: 34px; padding: 0 14px; border-radius: 9px; font-size: 13px; }
+.claim[aria-busy], .all[aria-busy] { color: transparent; }
+.claim :global(.spin), .all :global(.spin) { left: 50%; margin-left: -7px; border-color: var(--ink-text); border-right-color: transparent; }
+@media (hover: hover) and (pointer: fine) {
+  .row:hover { background: var(--soft); }
+  .what a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .view:hover { background: var(--card); }
+  .tabs [role="tab"]:hover { color: var(--strong); }
+}
+
+/* empty and no-wallet */
+.empty { margin-top: 24px; padding: 48px 24px; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; border: 1px solid var(--line); border-radius: 16px; background: var(--card); }
+.empty.dashed { border: 1.5px dashed var(--line-2); background: transparent; }
+.ic { width: 52px; height: 52px; margin-bottom: 8px; border-radius: 16px; border: 1px solid var(--line); background: var(--card); color: var(--strong); display: grid; place-items: center; }
+.ic svg { width: 22px; height: 22px; }
+.empty h2 { font: 400 20px/28px var(--disp); word-spacing: var(--disp-ws); color: var(--strong); }
+.empty p { color: var(--muted); margin-bottom: 12px; }
+
+@media (max-width: 720px) {
+  .stats { grid-template-columns: 1fr 1fr; }
+  .stats > div:nth-child(3) { border-left: 0; }
+  .stats > div:nth-child(n + 3) { border-top: 1px solid var(--line); }
+  /* two lines: name + action, then time, stake, worth */
+  .row { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-areas: "what what act" "when stake worth"; gap: 10px 12px; }
+  .row > :nth-child(1) { grid-area: when; }
+  .row > :nth-child(2) { grid-area: what; }
+  .row > :nth-child(3) { grid-area: stake; }
+  .row > :nth-child(4) { grid-area: worth; }
+  .row > :nth-child(5) { grid-area: act; align-self: start; }
+  .when b { font-size: 14px; }
+}

@@ -5,6 +5,7 @@ import idl from "../lib/idl/shadow.json";
 import {
   POSITION_OWNER_OFFSET,
   POSITION_ROUND_OFFSET,
+  buildClaimTxs,
   buildUserInstructions,
   claim,
   deposit,
@@ -31,7 +32,7 @@ import {
 } from "../lib/solana";
 import { claimAmount } from "../lib/shadowMath";
 
-const PROGRAM = "7FKuKJfqQEKLg4zGBaj2XL4nfA62Y8pMfsTgZJjLHvuq";
+const PROGRAM = "AHKS65kr35WyjW81gFYxh1cPS3XacFvq2pUvHurkn9iS";
 const USER = new PublicKey("7UiB7CGWmivtjkns8TAwWnTZiERLbGNxBeCkBDdqtbKt");
 const HOUSE = new PublicKey("ETyWzYg23KNmbnadT2aiVckYsxWKhK5VCZPh89jMKMpq");
 // Never contacted: instruction building and account coding need no network.
@@ -62,7 +63,7 @@ describe("program id", () => {
 
   it("rejects an id that differs from the IDL address", () => {
     vi.stubEnv("NEXT_PUBLIC_PROGRAM_ID", "11111111111111111111111111111111");
-    expect(() => programId()).toThrow(/does not match the IDL address 7FKu/);
+    expect(() => programId()).toThrow(/does not match the IDL address AHKS/);
   });
 
   it("accepts the devnet id, which equals the IDL address", () => {
@@ -278,8 +279,26 @@ describe("readable program errors", () => {
     expect(describeError({ message: "Attempt to debit an account but found no record of a prior credit." })).toMatch(
       /no devnet SOL/,
     );
+    expect(
+      describeError({ message: "Simulation failed. Message: Transaction simulation failed: Blockhash not found. Logs: []." }),
+    ).toMatch(/expired while it waited for your wallet, so nothing was sent/);
     const rejected = Object.assign(new Error("User rejected the request."), { name: "WalletSignTransactionError" });
     expect(describeError(rejected)).toBe("You rejected the transaction in your wallet.");
     expect(describeError(new Error("something new"))).toBe("something new");
+  });
+});
+
+describe("claim all", () => {
+  beforeEach(() => vi.stubEnv("NEXT_PUBLIC_PROGRAM_ID", idl.address));
+
+  it("packs 6 claims per transaction and every transaction fits the 1232-byte limit", async () => {
+    const items = Array.from({ length: 13 }, (_, i) => ({ combo: i % 2 === 0, round: PublicKey.unique(), side: (i % 3 ? "back" : "fade") as "back" | "fade" }));
+    const txs = await buildClaimTxs({ connection: offline, wallet }, items);
+    expect(txs.map((t) => t.instructions.length)).toEqual([7, 7, 2]); // ATA create + claims
+    for (const tx of txs) {
+      tx.feePayer = USER;
+      tx.recentBlockhash = PublicKey.default.toBase58();
+      expect(tx.serializeMessage().length + 1 + 64).toBeLessThanOrEqual(1232); // + one signature
+    }
   });
 });

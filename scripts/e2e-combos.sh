@@ -32,8 +32,8 @@ KEYS="$HOME/.config/solana"
 USER_KP="$KEYS/shadow-devnet-user.json"
 HOUSE_KP="$KEYS/shadow-devnet-house.json"
 KEEPER_KP="$KEYS/shadow-devnet-keeper.json"
-MINT=12z29etHUW2K4evw8GtGB3Br352qQRF48SR33xzKLs7Q
-VAULT=8QfJEVypiLjqfiv4wfvnCZC5cmtoweoKCybxH3NnKQ51
+MINT=F1kWCeWjK4BHYokgFziwRVGZJMEj5twHg7XWWYc4Mj27
+VAULT=EhFTEbbFdMfKPjDfNRRgDH9qJ5zpZZfYwEZ5obHjfL3V
 OUT="$ROOT/target/e2e-combos/$(date -u +%Y%m%dT%H%M%SZ)"
 mkdir -p "$OUT"
 API="http://127.0.0.1:$API_PORT"
@@ -85,8 +85,8 @@ cat >"$CHK" <<'PY'
 import base64, hashlib, json, struct, sys, urllib.request
 
 URL = sys.argv[1]
-PROGRAM = "7FKuKJfqQEKLg4zGBaj2XL4nfA62Y8pMfsTgZJjLHvuq"
-MINT = "12z29etHUW2K4evw8GtGB3Br352qQRF48SR33xzKLs7Q"
+PROGRAM = "AHKS65kr35WyjW81gFYxh1cPS3XacFvq2pUvHurkn9iS"
+MINT = "F1kWCeWjK4BHYokgFziwRVGZJMEj5twHg7XWWYc4Mj27"
 B58 = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz"
 INDEX_ONE = RET_ONE = 1_000_000_000
 WEIGHT_ONE, STEP, LAG, CLIP, CAP, K, MAX_LEV = 10_000, 60, 120, 50_000_000, 200_000_000, 5, 20_000

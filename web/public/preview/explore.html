@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shadow · Explore</title>
+<link rel="stylesheet" href="shadow.css">
+<style>
+.top{display:flex;align-items:flex-end;gap:24px;padding:40px 0 8px}
+.top h1{font:700 52px/.98 var(--disp);letter-spacing:-.05em;margin-top:10px}
+.top p{color:var(--text-2);margin-top:10px}
+.search{margin-left:auto;position:relative;width:320px}
+.search svg{position:absolute;left:12px;top:50%;width:16px;height:16px;margin-top:-8px;color:var(--text-3)}
+.search input{width:100%;height:40px;border-radius:10px;border:1px solid var(--line-2);background:var(--s1);color:var(--text);font:400 14px var(--ui);padding:0 12px 0 36px}
+.search input::placeholder{color:var(--text-3)}
+.search input:focus-visible{outline:2px solid var(--text);outline-offset:1px}
+.rowhead{display:flex;align-items:center;gap:12px;padding:32px 0 14px}
+.rowhead h2{font:600 21px var(--disp);letter-spacing:-.03em}
+.rowhead span{font-size:13px;color:var(--text-3)}
+.arrows{margin-left:auto;display:flex;gap:4px}
+.arrows button{width:36px;height:36px;border-radius:var(--r-sm);color:var(--text-2);font-size:16px}
+.arrows button:hover{background:var(--s2);color:var(--text)}
+.rail{display:grid;grid-auto-flow:column;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
+.rail::-webkit-scrollbar{display:none}
+.rail>*{scroll-snap-align:start}
+.cats{grid-auto-columns:200px}
+.cat{position:relative;height:200px;border-radius:var(--r-lg);overflow:hidden;border:1px solid var(--line);display:flex;align-items:flex-end;padding:14px;transition:transform .15s var(--out),border-color .15s var(--out)}
+.cat:hover{transform:translateY(-2px);border-color:var(--line-2)}
+.cat .art{position:absolute;inset:0}
+.cat .lab{position:relative;width:100%;background:rgba(12,13,15,.82);border:1px solid var(--line);border-radius:var(--r-md);padding:10px 12px}
+.cat .lab b{display:block;font:600 15px var(--disp);letter-spacing:-.02em}
+.cat .lab small{font:400 11px var(--num);color:var(--text-2)}
+.cards{grid-auto-columns:calc((100% - 42px)/4)}
+.cc{min-width:0}
+.cc{background:var(--s1);border:1px solid var(--line);border-radius:var(--r-lg);padding:18px;display:flex;flex-direction:column;gap:12px}
+.cc .t{display:flex;align-items:center;justify-content:space-between}
+.cc .avs span{width:30px;height:30px;margin-left:-9px;border-width:3px}
+.cc .avs span:first-child{margin-left:0}
+.cc h3{font:600 17px var(--disp);letter-spacing:-.02em}
+.cc p{font-size:13px;color:var(--text-2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:39px}
+.cc .by{font:400 11px var(--num);color:var(--text-3)}
+.cc .btn{justify-content:center;margin-top:auto}
+mark{background:#f5d76e;color:#1a1600;border-radius:3px;padding:0 2px}
+.pills{display:flex;gap:6px;flex-wrap:wrap}
+.pills button{height:32px;padding:0 14px;border-radius:99px;border:1px solid var(--line-2);font-size:13px;color:var(--text-2)}
+.pills button[aria-pressed=true]{background:var(--text);color:var(--bg);border-color:var(--text)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:16px}
+.none{color:var(--text-2);padding:40px;text-align:center;border:1px dashed var(--line-2);border-radius:var(--r-lg);margin-top:16px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header id="hdr"></header>
+<main class="wrap">
+  <div class="top">
+    <div><div class="eyebrow">Explore</div><h1>Every open combo.</h1><p>Presets from the keeper and combos other players opened. Bet on any of them before it starts.</p></div>
+    <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input type="search" id="q" placeholder="Search combos or trader addresses" aria-label="Search combos or trader addresses" autocomplete="off"></label>
+  </div>
+
+  <div id="browse">
+    <div class="rowhead"><h2>Browse by stance</h2><div class="arrows"><button data-rail="cats" data-d="-1" aria-label="Scroll left">←</button><button data-rail="cats" data-d="1" aria-label="Scroll right">→</button></div></div>
+    <div class="rail cats" id="cats"></div>
+    <div class="rowhead"><h2>Most backed</h2><span>Biggest pools in the next round</span><div class="arrows"><button data-rail="pop" data-d="-1" aria-label="Scroll left">←</button><button data-rail="pop" data-d="1" aria-label="Scroll right">→</button></div></div>
+    <div class="rail cards" id="pop"></div>
+    <div class="rowhead"><h2>Just opened by players</h2><span>Custom combos, newest first</span><div class="arrows"><button data-rail="new" data-d="-1" aria-label="Scroll left">←</button><button data-rail="new" data-d="1" aria-label="Scroll right">→</button></div></div>
+    <div class="rail cards" id="new"></div>
+  </div>
+
+  <div id="results" hidden>
+    <div class="rowhead"><h2>Search</h2><span id="rcount"></span></div>
+    <div class="pills" role="group" aria-label="Filter results" id="pills"></div>
+    <div class="grid" id="rgrid"></div>
+    <div class="none" id="none" hidden>No combo matches that. Try a trader address like “9jut”, or <a href="combo-new.html" style="text-decoration:underline">build your own</a>.</div>
+  </div>
+  <footer class="note">Preview with a snapshot of real trader data. Pools, start times and openers are illustrative.</footer>
+</main>
+<script src="data.js"></script>
+<script src="shadow.js"></script>
+<script>
+S.header("explore.html");
+const combos = [
+  { n: "Top 10", s: PRESETS["Top 10"], kind: "preset", pool: 350, cd: 221 },
+  { n: "Biggest shorts", s: PRESETS["Biggest shorts"], kind: "preset", pool: 100, cd: 74 },
+  { n: "Biggest longs", s: PRESETS["Biggest longs"], kind: "preset", pool: 100, cd: 74 },
+  { n: "Top 5", s: PRESETS["Top 5"], kind: "preset", pool: 100, cd: 74 },
+  { n: "SOL degens", s: [6, 8, 10, 11, 12], kind: "custom", by: "HrRbdsVaSJRurtPyQhicFQ5jCERmXR8bDnkUL9CkXiGS", pool: 60, cd: 412 },
+  { n: "BTC bears", s: [0, 1, 2, 17, 19], kind: "custom", by: "DvyASNzY18GVJcTvUzXMRYPg1fGLiTa2UQM73XEA8V9g", pool: 45, cd: 290 },
+  { n: "Mixed bag", s: [1, 4, 7, 10, 13], kind: "custom", by: "EKpT4oL9QoUUGdSjBYtecLLFCW7k89pbYhpKFbwSPmsF", pool: 30, cd: 530 },
+  { n: "Small accounts", s: [4, 14, 15, 16, 18], kind: "custom", by: "CMCqgfS5gNZGHmMAixfGALDbJLxJjh9Jmj1qnmVP95zU", pool: 20, cd: 650 },
+  { n: "Whale + friends", s: [6, 7, 9, 10, 19], kind: "custom", by: "HKvWebH9GRqqs8zNPYSTV5kNTh1hSn3v1Qko3SdzuDpD", pool: 15, cd: 845 },
+];
+combos.forEach(c => { c.w = S.avgW(c.s); c.net = c.w[0] + c.w[1] + c.w[2]; c.eq = c.s.reduce((t, i) => t + (U[i].eq || 0), 0); });
+const stance = w => ["SOL", "BTC", "ETH"].map((a, i) => [a, w[i]]).filter(([, v]) => Math.abs(v) >= 0.05).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1])).map(([a, v]) => `${v > 0 ? "long" : "short"} ${a} ${Math.abs(v).toFixed(2)}×`).join(", ") || "flat";
+const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const hl = (s, q) => { if (!q) return esc(s); const i = s.toLowerCase().indexOf(q); return i < 0 ? esc(s) : esc(s.slice(0, i)) + "<mark>" + esc(s.slice(i, i + q.length)) + "</mark>" + esc(s.slice(i + q.length)); };
+const card = (c, q = "") => {
+  const pk = q && !c.n.toLowerCase().includes(q) ? c.s.map(i => U[i].pk).find(p => p.toLowerCase().includes(q)) : null;
+  const at = pk ? pk.toLowerCase().indexOf(q) : -1;
+  const hit = pk ? (at > 4 ? "…" : "") + pk.slice(Math.max(0, at - 4), at + q.length + 4) + "…" : null;
+  return `<article class="cc">
+    <div class="t">${S.avs(c.s, 4)}<span class="pill">in <span class="num" data-cd="${c.cd}"></span></span></div>
+    <div><h3>${hl(c.n, q)}</h3><div class="by">${c.kind === "preset" ? "Preset · keeper" : "by " + S.short(c.by)} · ${c.s.length} traders · ${S.usd(c.eq)}</div></div>
+    <p>${hit ? "Includes " + hl(hit, q) + " · " : ""}${stance(c.w).replace(/^./, x => x.toUpperCase())}.</p>
+    <div><div class="split"><i style="flex:${c.net < 0 ? 40 : 60}"></i><i style="flex:${c.net < 0 ? 60 : 40}"></i></div><div class="splitlbl"><span>Pool $${c.pool}</span><span>5 min</span></div></div>
+    <a class="btn ghost" href="combo.html">Details</a></article>`;
+};
+const cats = [
+  ["Presets", combos.filter(c => c.kind === "preset").length, "★", "#ecedef"],
+  ["Net long", combos.filter(c => c.net > 0).length, "▲", "#3ddc97"],
+  ["Net short", combos.filter(c => c.net < 0).length, "▼", "#ff6b5a"],
+  ["BTC heavy", combos.filter(c => Math.abs(c.w[1]) > 1).length, "₿", "#f2b544"],
+  ["Whale money", combos.filter(c => c.eq > 1e6).length, "$", "#7fb2ff"],
+  ["By players", combos.filter(c => c.kind === "custom").length, "◎", "#b9a3ff"],
+];
+document.getElementById("cats").innerHTML = cats.map(([n, k, g, col]) => `<a class="cat" href="#" data-cat="${n}">
+  <span class="art" style="background:radial-gradient(120% 90% at 80% 10%,${col}33,transparent 60%),var(--s1)"><svg viewBox="0 0 200 200" width="100%" height="100%" aria-hidden="true"><text x="150" y="110" text-anchor="middle" font-size="120" fill="${col}" opacity=".22" font-family="Bricolage Grotesque">${g}</text></svg></span>
+  <span class="lab"><b>${n}</b><small>${k} combo${k === 1 ? "" : "s"} →</small></span></a>`).join("");
+document.getElementById("pop").innerHTML = [...combos].sort((a, b) => b.pool - a.pool).map(c => card(c)).join("");
+document.getElementById("new").innerHTML = combos.filter(c => c.kind === "custom").map(c => card(c)).join("");
+document.querySelectorAll("[data-rail]").forEach(b => b.addEventListener("click", () => {
+  const r = document.getElementById(b.dataset.rail); r.scrollBy({ left: +b.dataset.d * r.clientWidth * 0.8, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+}));
+let pill = "All", forced = false;
+const pills = ["All", "Presets", "By players", "Net long", "Net short", "BTC heavy", "Whale money"];
+const pass = c => ({ All: true, Presets: c.kind === "preset", "By players": c.kind === "custom", "Net long": c.net > 0, "Net short": c.net < 0, "BTC heavy": Math.abs(c.w[1]) > 1, "Whale money": c.eq > 1e6 })[pill];
+function search() {
+  const q = document.getElementById("q").value.trim().toLowerCase();
+  const on = !!q || forced;
+  document.getElementById("browse").hidden = on;
+  document.getElementById("results").hidden = !on;
+  if (!on) return;
+  document.getElementById("pills").innerHTML = pills.map(p => `<button aria-pressed="${p === pill}">${p}</button>`).join("");
+  const res = combos.filter(c => pass(c) && (!q || c.n.toLowerCase().includes(q) || stance(c.w).toLowerCase().includes(q) || c.s.some(i => U[i].pk.toLowerCase().includes(q))));
+  document.getElementById("rcount").innerHTML = `${res.length} result${res.length === 1 ? "" : "s"}${q ? " for “" + esc(q) + "”" : ""} · <a href="#" id="reset" style="text-decoration:underline">back to browse</a>`;
+  document.getElementById("rgrid").innerHTML = res.map(c => card(c, q)).join("");
+  document.getElementById("none").hidden = res.length > 0;
+  S.tick();
+}
+document.getElementById("q").addEventListener("input", search);
+document.getElementById("pills").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { pill = b.textContent; search(); } });
+document.getElementById("cats").addEventListener("click", e => { const a = e.target.closest(".cat"); if (!a) return; e.preventDefault(); pill = a.dataset.cat; forced = true; search(); });
+document.getElementById("results").addEventListener("click", e => { if (e.target.id !== "reset") return; e.preventDefault(); pill = "All"; forced = false; document.getElementById("q").value = ""; search(); });
+S.tick();
+</script>
+</body>
+</html>

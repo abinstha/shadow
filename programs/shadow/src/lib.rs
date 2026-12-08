@@ -16,7 +16,7 @@ use constants::*;
 use state::*;
 
 // Devnet program id (keypair: target/deploy/shadow-keypair.json, local only).
-declare_id!("7FKuKJfqQEKLg4zGBaj2XL4nfA62Y8pMfsTgZJjLHvuq");
+declare_id!("AHKS65kr35WyjW81gFYxh1cPS3XacFvq2pUvHurkn9iS");
 
 #[program]
 pub mod shadow {

@@ -10,7 +10,7 @@ import {
   Connection,
   PublicKey,
   SystemProgram,
-  type Transaction,
+  Transaction,
   type VersionedTransaction,
 } from "@solana/web3.js";
 import idlJson from "./idl/shadow.json";
@@ -725,6 +725,48 @@ export async function claimCombo(ctx: Ctx, args: { round: PublicKey; side: Side 
       })
       .preInstructions([createAtaIdempotentIx(owner, owner, mint)])
       .rpc();
+  });
+}
+
+export type ClaimItem = { combo: boolean; round: PublicKey; side: Side };
+const CLAIMS_PER_TX = 6;
+
+/** Claim instructions for settled positions, CLAIMS_PER_TX per transaction (unsigned). */
+export async function buildClaimTxs(ctx: Ctx, items: ClaimItem[]): Promise<Transaction[]> {
+  const pid = programId();
+  const program = shadowProgram(ctx.connection, ctx.wallet);
+  const owner = ctx.wallet.publicKey;
+  const mint = mintPda(pid);
+  const accounts = (round: PublicKey, position: PublicKey) => ({
+    owner,
+    config: configPda(pid),
+    round,
+    position,
+    usdcMint: mint,
+    ownerToken: associatedTokenAddress(owner, mint),
+    vault: vaultPda(pid),
+    tokenProgram: TOKEN_PROGRAM_ID,
+  });
+  const ixs = await Promise.all(
+    items.map((it) =>
+      it.combo
+        ? program.methods.claimCombo().accountsStrict(accounts(it.round, comboPositionPda(pid, it.round, owner, it.side))).instruction()
+        : program.methods.claim().accountsStrict(accounts(it.round, positionPda(pid, it.round, owner, it.side))).instruction(),
+    ),
+  );
+  const txs: Transaction[] = [];
+  for (let i = 0; i < ixs.length; i += CLAIMS_PER_TX) {
+    txs.push(new Transaction().add(createAtaIdempotentIx(owner, owner, mint), ...ixs.slice(i, i + CLAIMS_PER_TX)));
+  }
+  return txs;
+}
+
+/** Claims every given settled position with one wallet prompt (signAllTransactions); returns the signatures. */
+export async function claimMany(ctx: Ctx, items: ClaimItem[]): Promise<string[]> {
+  return guarded("Claim", async () => {
+    const program = shadowProgram(ctx.connection, ctx.wallet);
+    const txs = await buildClaimTxs(ctx, items);
+    return (program.provider as AnchorProvider).sendAll(txs.map((tx) => ({ tx })));
   });
 }
 

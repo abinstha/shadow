@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shadow · Trader</title>
+<link rel="stylesheet" href="shadow.css">
+<style>
+.id{display:flex;align-items:center;gap:20px;padding:40px 0 24px}
+.id .face{width:64px;height:64px;border-radius:50%;flex:none}
+.id h1{font:700 40px/1 var(--disp);letter-spacing:-.05em}
+.id .addr{display:flex;align-items:center;gap:8px;margin-top:8px;font:400 12px var(--num);color:var(--text-2)}
+.id .addr button{height:28px;padding:0 10px;border-radius:var(--r-sm);border:1px solid var(--line-2);font-size:12px}
+.id .sp{flex:1}
+.inc{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:-8px 0 24px;font-size:13px;color:var(--text-2)}
+.inc a{display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 12px 0 6px;border:1px solid var(--line-2);border-radius:99px;color:var(--text)}
+.inc a:hover{background:var(--s2)}
+.charts{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:24px}
+svg.c{display:block;width:100%;height:200px}
+.axis{display:flex;justify-content:space-between;font:400 10px var(--num);color:var(--text-3);margin-top:6px}
+.legend{display:flex;gap:14px;font:400 11px var(--num);color:var(--text-2);margin-left:auto}
+.legend i{display:inline-block;width:10px;height:2px;margin-right:6px;vertical-align:middle}
+.posn .row{grid-template-columns:1fr 1fr 1fr 1fr}
+</style>
+</head>
+<body>
+<header id="hdr"></header>
+<main class="wrap">
+  <div class="id">
+    <span class="face" id="face"></span>
+    <div><div class="eyebrow">Trader #1 · view only</div><h1 id="nm"></h1>
+      <div class="addr"><span id="full"></span><button>Copy</button></div></div>
+    <span class="sp"></span>
+    <a class="btn ghost" href="#">Open on Phoenix ↗</a>
+  </div>
+  <div class="inc">You can't bet on one trader. Bet on a combo that includes them:<span id="incs"></span><a href="combo-new.html">+ Build one</a></div>
+
+  <div class="stats" id="stats"></div>
+
+  <div class="charts">
+    <section class="panel" aria-labelledby="eq-t">
+      <div class="ph"><h2 id="eq-t">Equity</h2><span class="sp"></span><span class="pill" id="eqchg"></span></div>
+      <div class="pbody"><svg class="c" id="eq" viewBox="0 0 520 200" preserveAspectRatio="none" role="img" aria-label="Equity history"></svg><div class="axis" id="ax1"></div></div>
+    </section>
+    <section class="panel" aria-labelledby="w-t">
+      <div class="ph"><h2 id="w-t">Leverage by asset</h2>
+        <div class="legend"><span><i style="background:#7fb2ff"></i>SOL</span><span><i style="background:#f2b544"></i>BTC</span><span><i style="background:#b9a3ff"></i>ETH</span></div></div>
+      <div class="pbody"><svg class="c" id="wt" viewBox="0 0 520 200" preserveAspectRatio="none" role="img" aria-label="Leverage per asset history"></svg><div class="axis" id="ax2"></div></div>
+    </section>
+  </div>
+
+  <div class="sec"><h2>Open positions</h2><span>From the Phoenix account, refreshed every minute</span></div>
+  <div class="rows posn" role="table">
+    <div class="row head" role="row"><span>Asset</span><span class="r">Size</span><span class="r">Notional</span><span class="r">Leverage</span></div>
+    <div class="row" role="row"><span><b>BTC</b> <span class="pill fade">Short</span></span><span class="num r dn">−0.9000 BTC</span><span class="num r">−$42,804.00</span><span class="num r dn">−24.07×</span></div>
+  </div>
+  <footer class="note">Preview with real history for this trader from our read API.</footer>
+</main>
+<script src="data.js"></script>
+<script src="shadow.js"></script>
+<script>
+S.header("", true);
+const r = U[0], last = TH[TH.length - 1], first = TH[0];
+document.getElementById("face").style.background = S.av(r.pk);
+document.getElementById("nm").textContent = S.short(r.pk);
+document.getElementById("full").textContent = r.pk;
+document.getElementById("incs").innerHTML = Object.entries(PRESETS).filter(([, s]) => s.includes(0)).map(([n, s]) => `<a href="combo.html">${S.avs(s, 3)}${n}</a>`).join("");
+const w = last[2], chg = (last[1] - first[1]) / first[1];
+document.getElementById("stats").innerHTML = [
+  ["Equity", "$" + last[1].toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }), ""],
+  ["Net exposure", (Math.abs(w[0]) + Math.abs(w[1]) + Math.abs(w[2])).toFixed(2) + "×", ""],
+  ["SOL", S.x(w[0]), S.cls(w[0])], ["BTC", S.x(w[1]), S.cls(w[1])], ["ETH", S.x(w[2]), S.cls(w[2])],
+].map(([l, v, c]) => `<div><div class="lbl">${l}</div><b class="${c}">${v}</b></div>`).join("");
+document.getElementById("eqchg").textContent = (chg >= 0 ? "+" : "−") + Math.abs(chg * 100).toFixed(1) + "% since " + new Date(first[0] * 1000).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
+document.getElementById("eqchg").className = "pill " + (chg >= 0 ? "back" : "fade");
+const eqPath = S.path(TH.map(p => [p[0], p[1]]), 520, 200, 10);
+document.getElementById("eq").innerHTML = `<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ecedef" stop-opacity=".14"/><stop offset="1" stop-color="#ecedef" stop-opacity="0"/></linearGradient></defs>
+  <path d="${eqPath} L520 200 L0 200 Z" fill="url(#g)"/><path d="${eqPath}" fill="none" stroke="#ecedef" stroke-width="1.5" vector-effect="non-scaling-stroke"/>`;
+// leverage chart: one shared scale for all three assets, zero line in the middle
+const all = TH.flatMap(p => p[2]), m = Math.max(...all.map(Math.abs)), yy = v => 100 - (v / m) * 90;
+const xs = i => (i / (TH.length - 1)) * 520;
+const line = (i, c) => `<path d="${TH.map((p, k) => (k ? "L" : "M") + xs(k).toFixed(1) + " " + yy(p[2][i]).toFixed(1)).join(" ")}" fill="none" stroke="${c}" stroke-width="1.5" vector-effect="non-scaling-stroke"/>`;
+document.getElementById("wt").innerHTML = `<line x1="0" x2="520" y1="100" y2="100" stroke="rgba(255,255,255,.18)" stroke-dasharray="3 4" vector-effect="non-scaling-stroke"/>` + line(0, "#7fb2ff") + line(1, "#f2b544") + line(2, "#b9a3ff");
+const t = s => new Date(s * 1000).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
+const ax = [0, .25, .5, .75, 1].map(f => `<span>${t(first[0] + (last[0] - first[0]) * f)}</span>`).join("");
+document.getElementById("ax1").innerHTML = ax; document.getElementById("ax2").innerHTML = ax;
+</script>
+</body>
+</html>

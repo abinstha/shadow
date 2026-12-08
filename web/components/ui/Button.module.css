@@ -1,0 +1,35 @@
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 18px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: transform 0.1s var(--out), background-color 0.1s var(--out), opacity 0.15s var(--out);
+}
+.btn:active:not([aria-disabled="true"]) { transform: scale(0.97); transition-duration: 50ms; }
+.btn[aria-disabled="true"] { cursor: progress; }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.block { width: 100%; }
+
+.dark { background: var(--ink); color: var(--ink-text); }
+.light { background: var(--soft); color: var(--strong); border: 1px solid var(--line); }
+.invert { background: var(--ink-text); color: var(--ink); }
+.invert-outline { color: var(--ink-text); border: 1px solid color-mix(in srgb, var(--ink-text) 30%, transparent); }
+
+@media (hover: hover) and (pointer: fine) {
+  .light:hover { background: var(--tile); }
+  .dark:hover:not(:disabled), .invert:hover:not(:disabled) { opacity: 0.88; }
+}
+
+/* spinner sits left of the label so the label never shifts */
+.spin { position: absolute; left: 18px; top: 50%; margin-top: -7px; opacity: 0; transition: opacity 0.15s var(--out); }
+.spin[data-on] { opacity: 1; }
+.spin:not([data-on]) { animation-play-state: paused !important; } /* hidden spinners don't burn frames */
+.btn[aria-busy] .spin { opacity: 1; }
+.btn:focus-visible { outline-offset: 3px; }
