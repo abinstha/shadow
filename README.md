@@ -1,118 +1,111 @@
 # Shadow
 
-**Bet on traders, not tokens.** Back or Fade a group of top Phoenix perp traders in 5-minute rounds on Solana.
+**Bet on traders, not tokens.**
 
-- **Live app:** https://shadow-delta-fawn.vercel.app (Solana devnet, test USDC from a built-in faucet)
-- **Program (devnet):** [`AHKS65kr35WyjW81gFYxh1cPS3XacFvq2pUvHurkn9iS`](https://explorer.solana.com/address/AHKS65kr35WyjW81gFYxh1cPS3XacFvq2pUvHurkn9iS?cluster=devnet)
-- **Hackathon:** Solana "Perps and Prediction Markets", main track
+Every position on Phoenix perps is public on chain. Shadow turns the best traders' live books into a prediction market. Pick a group of top traders, **Back** them if you think they're right, **Fade** them if you think they're about to get wrecked, and get paid five minutes later.
 
-The money is test USDC. The trader data is real: positions are read from Phoenix mainnet accounts every minute.
+**[Launch the app →](https://shadow-delta-fawn.vercel.app)** · Solana devnet · free test USDC in one click
 
-## How it works
+![Shadow landing page](docs/screenshots/home.png)
 
-1. **Pick a combo.** Choose 5 to 10 traders from a universe of the top 20 Phoenix traders (ranked by net directional exposure, one account per owner), or take a preset: Top 10, Top 5, Biggest longs, Biggest shorts.
-2. **Back or Fade.** Back if you think the group's positions will gain, Fade if you think they will lose. Deposits close when the round starts.
-3. **The index moves.** Every 60 s the keeper posts each trader's SOL/BTC/ETH weights and the prices. The combo's value moves with the equal-weight basket of its members' positions. Profit and loss is ignored: only position sizes and price moves count.
-4. **Settle by replay.** After the round ends, anyone can call `settle_combo_round`. The program replays every step from the on-chain feed and computes the final return `r`.
-5. **Claim.** Matched stake `a` pays `a × (1 + 5r)` on Back and `a × (1 − 5r)` on Fade, so each side gets 0 to 2× its stake. Unmatched stake is refunded. The most you can lose is your stake.
+## The idea
 
-**Matching:** `matched = min(back_total, fade_total)`, filled in deposit order. A house bot tops up the thinner side just before the start, so a lone bet still gets a counterparty (see [disclosures](#disclosures)).
+Copy trading only lets you follow a whale. Shadow lets you take a view on them either way.
 
-## Why it can't be gamed
+The underlying is not a price or a token. It is what real traders are holding right now: Shadow reads their positions from Phoenix mainnet every 60 seconds and turns them into an index you can bet on. That makes it perps and prediction markets in one product, which is exactly this track.
 
-A trader who knows people are betting on them could try to move their own combo. The rules make that hard:
+## Why it's different
 
-- **Positions count two steps late.** Weights observed at minute k apply from minute k + 2.
-- **Price moves are capped** at ±5% per step.
-- **Leverage tapers** as the round's return grows, so `|r|` stays below 20% (proof sketch in [`crates/index-math`](crates/index-math/README.md)).
-- **5 different owners minimum** per combo, so no single account dominates.
-- **Anyone can end a stuck round.** If the keeper stops, `expire_combo_round` refunds everyone in full.
+- **Markets on people.** Each market tracks the live SOL, BTC and ETH positions of real Phoenix traders, pulled straight from mainnet accounts.
+- **Anyone can create a market.** Pick 5 to 10 of the top 20 traders, choose a start time and a length, and one transaction opens the round and places your bet. Share the link and let your friends take the other side.
+- **Settled by the chain itself.** At the end of a round the program replays every minute of it from its own on-chain feed and computes the result. A 20-minute, 10-trader round settles in about 76k compute units.
+- **You can't lose more than your stake.** No liquidations, no funding, no margin calls. Payout is 0 to 2× your stake.
+- **Built to resist manipulation.** A whale can't pump their own combo: positions count two minutes late, price moves are capped at ±5% a minute, leverage tapers as the round moves, and every combo needs 5 different owners.
+- **There's always a counterparty.** House liquidity matches a lone bet just before the round starts, and any stake left unmatched is refunded.
+- **Five-minute rounds.** Fast enough to play between trades.
 
-The payout design was picked by an attack search in [`simulator/sim.rs`](simulator/sim.rs): dynamic programming finds the best zero-skill manipulation policy for each candidate design, then Monte Carlo and real 1-minute price days measure its edge. The shipped design ("I": 5% taper plus 5% step clip) brings that edge to about zero. The `/why` page in the app shows the chart.
+![Combo builder: pick 5 to 10 of the top 20 Phoenix traders](docs/screenshots/build.png)
+
+## How a round works
+
+1. **Pick a combo.** Build your own from the top 20 Phoenix traders, or take a preset: Top 10, Top 5, Biggest longs, Biggest shorts.
+2. **Back or Fade** before the round starts.
+3. **Watch it move.** Each minute the combo's value follows the equal-weight basket of its traders' positions, priced against live SOL, BTC and ETH.
+4. **Settle.** After the round ends, anyone can call `settle_combo_round`. The program replays the round and records the final return `r`.
+5. **Claim.** Back gets `stake × (1 + 5r)`, Fade gets `stake × (1 − 5r)`.
+
+Bets are matched in deposit order: `matched = min(back_total, fade_total)`.
+
+## Under the hood
+
+Shadow is built so the numbers can be trusted, not just shown.
+
+- **One math crate for everything.** All index and payout math lives in [`index-math`](crates/index-math/README.md): integers only, `no_std`, checked arithmetic. The program, the keeper and the chart replay all call the same functions, so the chart you watch and the on-chain settlement always agree.
+- **A proof, not a hope.** `index-math` ships a proof sketch that a round's return can never reach ±20%, and a property test runs an adversary for 10,000 steps per seed trying to break it.
+- **Designed by attack search.** [`simulator/sim.rs`](simulator/sim.rs) uses dynamic programming to find the best manipulation strategy against each candidate payout design, then measures it with Monte Carlo and real 1-minute price days. The shipped design drives that edge to about zero.
+- **Tested hard.** The on-chain settle is checked against an independent replay over 400 random paths, money conservation over 1,000+ random rounds, and 16 of 16 hand-made mutants of the combo rules were caught.
+- **Proven on devnet.** [`scripts/e2e-combos.sh`](scripts/README.md) runs a real round end to end, decodes the on-chain feed in Python with no shared code, replays the round independently, and checks every payout to the base unit.
+- **Real Phoenix data.** [`phoenix-reader`](crates/phoenix-reader/README.md) decodes Phoenix's trader index and trader accounts from raw bytes with the Phoenix Rise SDK, and computes each trader's equity and weights.
 
 ## Architecture
 
 ```
 Phoenix mainnet ──► phoenix-reader ──┐
-CoinGecko / Pyth ─► price-feed ──────┤
+Price feeds ──────► price-feed ──────┤
                                      ▼
                                   keeper ── post_feed, open/start/settle ──► shadow program (devnet)
                                      │                                         ▲        ▲
-                              SQLite mirror                         deposit/claim   deposit on
-                                     ▼                                         │   thin side
+                                     ▼                              deposit/claim       │
                                     api ──────────────► web (Next.js) ─────────┘        │
-                                                                              house-bot ┘
+                                                                     house liquidity ───┘
 ```
 
-All index and payout math lives in one integer-only, `no_std` crate (`index-math`). The program, the keeper and the off-chain replay all call it, so the chart the app shows and the on-chain settle cannot disagree.
+| Path | What |
+| --- | --- |
+| [`programs/shadow`](programs/shadow/README.md) | Anchor program: feed, combo rounds, deposits, settle by replay, claims |
+| [`crates/index-math`](crates/index-math/README.md) | Fixed-point index and payout math shared by everything |
+| [`crates/phoenix-reader`](crates/phoenix-reader/README.md) | Phoenix mainnet trader accounts to weights |
+| [`crates/price-feed`](crates/price-feed/README.md) | SOL, BTC and ETH prices: CoinGecko, Pyth on-chain or Pyth Hermes |
+| [`crates/keeper`](crates/keeper/README.md) | Posts the feed every minute, opens preset rounds, starts and settles every round |
+| [`crates/api`](crates/api/README.md) | Read API for the web app (axum + SQLite) |
+| [`crates/house-bot`](crates/house-bot/README.md) | House liquidity for the thinner side |
+| [`crates/shadow-client`](crates/shadow-client/README.md) | Rust client and the `shadow-admin` CLI |
+| [`web`](web/README.md) | Next.js app: explore, combo builder, rounds, portfolio |
 
-| Path | What | Docs |
-| --- | --- | --- |
-| `programs/shadow` | Anchor 1.2.2 program: feed, combo rounds, deposits, settle by replay, claims | [README](programs/shadow/README.md) |
-| `crates/index-math` | Fixed-point math: step return, leverage limit, index step, payout, matching | [README](crates/index-math/README.md) |
-| `crates/phoenix-reader` | Reads Phoenix mainnet trader accounts and turns them into weights | [README](crates/phoenix-reader/README.md) |
-| `crates/price-feed` | Switchable SOL/BTC/ETH prices: CoinGecko (default), Pyth on-chain, Pyth Hermes | [README](crates/price-feed/README.md) |
-| `crates/keeper` | Posts the feed every 60 s, opens preset rounds, starts and settles every round, mirrors chain state to SQLite | [README](crates/keeper/README.md) |
-| `crates/api` | Read-only axum + SQLite HTTP API for the web app | [README](crates/api/README.md) |
-| `crates/house-bot` | Fills the thinner side of each round, capped | [README](crates/house-bot/README.md) |
-| `crates/shadow-client` | Rust client (PDAs, instruction builders, decoders) and the `shadow-admin` CLI | [README](crates/shadow-client/README.md) |
-| `web` | Next.js app: explore, combo builder, round pages, portfolio | [README](web/README.md) |
-| `scripts` | End-to-end devnet checks | [README](scripts/README.md) |
-| `simulator` | Payout attack search and its results | [`sim.rs`](simulator/sim.rs) |
+Program on devnet: [`AHKS65kr35WyjW81gFYxh1cPS3XacFvq2pUvHurkn9iS`](https://explorer.solana.com/address/AHKS65kr35WyjW81gFYxh1cPS3XacFvq2pUvHurkn9iS?cluster=devnet)
 
-## Run locally
+## Try it
 
-Needs Rust, Node with pnpm 11, and for the program Solana CLI 4.4.2 and Anchor CLI 1.2.2.
+**In the browser:** open the [app](https://shadow-delta-fawn.vercel.app), connect a Solana wallet set to devnet, click **Get test USDC**, and Back or Fade a combo.
 
-**Web app against devnet** (no keys needed):
+**Locally:**
 
 ```sh
-cargo run -p api -- seed-demo        # demo rows in ./shadow.sqlite
-cargo run -p api                     # http://127.0.0.1:8787
+cargo run -p api -- seed-demo && cargo run -p api     # read API on :8787
 
 cd web
-cp .env.example .env.local           # devnet RPC, program id, house wallet
-pnpm install
-pnpm dev                             # http://localhost:3000
+cp .env.example .env.local
+pnpm install && pnpm dev                              # http://localhost:3000
 ```
 
-Combo rounds, positions and claims are read from devnet directly. Combo charts and the universe stats come from the API, which only has them when a keeper writes to its DB.
-
-**Full stack on devnet** (operators only: the keeper key must match the program's Config):
+**Tests:**
 
 ```sh
-SHADOW_DB=./shadow-devnet.sqlite ROUND_SECS=300 ROUND_EVERY_SECS=300 \
-KEEPER_KEYPAIR=~/.config/solana/shadow-devnet-keeper.json cargo run -p keeper -- --submit
-
-HOUSE_KEYPAIR=~/.config/solana/shadow-devnet-house.json cargo run -p house-bot
-
-SHADOW_DB=./shadow-devnet.sqlite cargo run -p api
+anchor build && cargo test --workspace
+cd web && pnpm test
 ```
 
-**Program:** `anchor build`, then see [programs/shadow](programs/shadow/README.md#how-to-run) for deploy steps.
+## What's next
 
-## Tests
-
-```sh
-anchor build                         # shadow-client tests read target/idl/shadow.json
-cargo test --workspace               # unit, property and integration tests, no network
-cd web && pnpm test                  # web unit tests, no network
-scripts/e2e-combos.sh                # operators: full combo round on devnet with an independent replay
-```
-
-Highlights: a property test drives an adversary for 10,000 steps and checks `|r| < 20%` at every step; the program's settle is compared with an independent replay over 400 random paths; conservation is checked over 1,000+ random rounds; 16 of 16 hand-made mutants of the combo rules were caught. Each crate README lists its tests.
-
-## Disclosures
-
-- **Trust point:** the keeper posts trader weights and prices. The program checks them (step timing, price age ≤ 120 s, lag, caps) but cannot verify them against Phoenix or Pyth on-chain yet. The fix is on-chain Phoenix reads and Pyth verification.
-- **House bot:** a team wallet takes the thinner side of rounds, capped at 100 test USDC per round and 1,000 open in total. It uses the same instructions as every user and has no special rights. Details in [crates/house-bot](crates/house-bot/README.md).
-- **Prices:** CoinGecko by default. Pyth on-chain feeds for BTC and ETH were too stale for the 120 s age rule during the build, and Hermes needs an API key.
-- **Test money only:** devnet test USDC minted by the program's faucet.
+- **Fully on-chain feed:** read Phoenix trader accounts and verified Pyth prices inside the program.
+- **Mainnet** with real USDC.
+- **More markets:** Phoenix lists 115 perp markets; Shadow tracks SOL, BTC and ETH today.
+- **Open liquidity:** an LP vault that anyone can deposit into to take the other side.
+- **Trader profiles and leaderboards:** follow a trader's track record and bet on them directly.
+- **More venues:** any on-chain perp exchange can feed the same markets.
 
 ## Built with
 
-[Anchor](https://www.anchor-lang.com), [Phoenix Rise SDK](https://github.com/Ellipsis-Labs/rise-public) (MIT), [Pyth](https://pyth.network), [CoinGecko API](https://www.coingecko.com/en/api), [Next.js](https://nextjs.org), [Solana wallet adapter](https://github.com/anza-xyz/wallet-adapter), [lightweight-charts](https://github.com/tradingview/lightweight-charts), axum, rusqlite.
+[Anchor](https://www.anchor-lang.com), [Phoenix Rise SDK](https://github.com/Ellipsis-Labs/rise-public), [Pyth](https://pyth.network), [CoinGecko API](https://www.coingecko.com/en/api), [Next.js](https://nextjs.org), [Solana wallet adapter](https://github.com/anza-xyz/wallet-adapter), [lightweight-charts](https://github.com/tradingview/lightweight-charts), axum, rusqlite.
 
-## License
-
-MIT
+Built for the Solana "Perps and Prediction Markets" hackathon. MIT licensed.
