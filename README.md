@@ -36,6 +36,8 @@ The underlying is not a price or a token. It is what real traders are holding ri
 
 Bets are matched in deposit order: `matched = min(back_total, fade_total)`.
 
+![Portfolio: settled bets on devnet, wins and losses, one-click claim](docs/screenshots/portfolio.png)
+
 ## Under the hood
 
 Shadow is built so the numbers can be trusted, not just shown.
